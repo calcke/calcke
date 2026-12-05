@@ -771,6 +771,36 @@
   .mh-total{ display:flex; justify-content:space-between; gap:12px; padding:10px 2px 0; font-size:12.5px; color:var(--text-faint); }
   .mh-total span:last-child{ font-family:var(--mono); color:var(--accent); font-weight:700; }
 
+  /* parameters: steppers and chips instead of sliders */
+  .params .plabel{ color:var(--text-dim); font-family:var(--sans); font-weight:600; font-size:13px; }
+  .params{ gap:10px 14px; }
+  .stepper{ display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--surface); }
+  .stepper button{ appearance:none; border:0; background:var(--surface-2); color:var(--accent); font-family:var(--sans); font-size:18px; font-weight:700; width:42px; height:36px; cursor:pointer; }
+  .stepper button:hover{ background:var(--accent-soft); }
+  .stepper button:active{ transform:scale(.96); }
+  .params .stepper span{ min-width:62px; text-align:center; color:var(--text); font-family:var(--mono); font-weight:700; font-size:15px; }
+  .chips{ display:grid; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:6px; }
+  .chip{ appearance:none; width:100%; min-width:36px; text-align:center; background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim); font-family:var(--mono); font-size:13px; font-weight:700; padding:7px 10px; border-radius:6px; cursor:pointer; }
+  .chip:hover{ border-color:var(--accent); color:var(--text); }
+  .chip.on{ border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+
+  /* pause */
+  .pause-btn{ appearance:none; border:1px solid var(--border); background:var(--surface-2); color:var(--text-dim); font-family:var(--sans); font-size:13px; font-weight:700; padding:9px 14px; border-radius:6px; cursor:pointer; white-space:nowrap; }
+  .pause-btn:hover{ border-color:var(--accent); color:var(--text); }
+  .pause-btn.on{ border-color:var(--success); color:var(--success); background:var(--success-soft); }
+
+  /* wide screens (laptop / desktop): practice on top, the rest below */
+  @media (min-width: 980px){
+    .app{ max-width:1240px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); column-gap:28px; align-items:start; }
+    .app > .topbar, .app > .get-app, .app > .tabs, .app > .session-bar, .app > .params,
+    .app > .controls, .app > .tbpanel, .app > .history, .app > .goal-dock{ grid-column:1 / -1; }
+    .app > .stage{ grid-column:1; border-bottom:1px solid var(--border); }
+    .app > .stats{ grid-column:2; align-self:center; display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--border); }
+    .app > .stats .stat{ border-left:none; padding:18px 10px; }
+    .app > .stats .stat:nth-child(even){ border-left:1px solid var(--border-soft); }
+    .app > .stats .stat:nth-child(n+3){ border-top:1px solid var(--border-soft); }
+  }
+
   /* ================= CALCULATOR VIEW (device simulator) ================= */
   body.calc-on{ overflow:hidden; }
   body.calc-on .app{ display:none; }
@@ -907,41 +937,35 @@
 
   <div class="session-bar">
     <button id="startStopBtn" class="start-btn" type="button">Start</button>
+    <button id="pauseBtn" class="pause-btn" type="button" hidden>Pause</button>
     <button id="fastToggle" class="fast-toggle" type="button" aria-pressed="false">Fast: Off</button>
     <div class="stopwatch" id="stopwatch">00:00.0</div>
   </div>
 
   <div class="params" id="paramsSqrt" hidden>
-    <label for="sqrtSigSlider">Accuracy (s.f.)</label>
-    <input type="range" id="sqrtSigSlider" min="2" max="12" value="10">
-    <span id="sqrtSigValue">10</span>
+    <span class="plabel">Accuracy (s.f.)</span>
+    <div class="stepper" data-p="sqrtSig"><button type="button" data-d="-1">&minus;</button><span id="sqrtSigValue">10</span><button type="button" data-d="1">+</button></div>
   </div>
 
   <div class="params" id="paramsCube" hidden>
-    <label for="rutDeg">Degree</label>
-    <input type="range" id="rutDeg" min="2" max="50" value="3">
-    <span id="rutDegValue">3</span>
-    <label for="digitSlider">Root digits</label>
-    <input type="range" id="digitSlider" min="1" max="10" value="5">
-    <span id="digitValue">5</span>
+    <span class="plabel">Degree (prime)</span>
+    <div class="chips" id="rutDegChips"></div>
+    <span class="plabel">Root digits</span>
+    <div class="stepper" data-p="rootDigits"><button type="button" data-d="-1">&minus;</button><span id="digitValue">5</span><button type="button" data-d="1">+</button></div>
   </div>
 
   <div class="params" id="paramsMul" hidden>
-    <label for="mulDigitsA">First number (m digits)</label>
-    <input type="range" id="mulDigitsA" min="1" max="9" value="3">
-    <span id="mulDigitsAValue">3</span>
-    <label for="mulDigitsB">Second number (n digits)</label>
-    <input type="range" id="mulDigitsB" min="1" max="9" value="2">
-    <span id="mulDigitsBValue">2</span>
+    <span class="plabel">1st digits</span>
+    <div class="stepper" data-p="mulA"><button type="button" data-d="-1">&minus;</button><span id="mulDigitsAValue">3</span><button type="button" data-d="1">+</button></div>
+    <span class="plabel">2nd digits</span>
+    <div class="stepper" data-p="mulB"><button type="button" data-d="-1">&minus;</button><span id="mulDigitsBValue">2</span><button type="button" data-d="1">+</button></div>
   </div>
 
   <div class="params" id="paramsMemory" hidden>
-    <label for="memDigits">Digits</label>
-    <input type="range" id="memDigits" min="3" max="20" value="6">
-    <span id="memDigitsValue">6</span>
-    <label for="memTime">Flash time</label>
-    <input type="range" id="memTime" min="0.5" max="10" step="0.5" value="3">
-    <span id="memTimeValue">3.0s</span>
+    <span class="plabel">Digits</span>
+    <div class="stepper" data-p="memDigits"><button type="button" data-d="-1">&minus;</button><span id="memDigitsValue">6</span><button type="button" data-d="1">+</button></div>
+    <span class="plabel">Flash time</span>
+    <div class="stepper" data-p="memTime"><button type="button" data-d="-1">&minus;</button><span id="memTimeValue">3.0s</span><button type="button" data-d="1">+</button></div>
   </div>
 
   <main class="stage">
@@ -1042,12 +1066,12 @@
   </section>
 
   <section class="goal-dock" id="goalDock">
-    <button id="goalDockToggle" class="goal-dock-toggle" type="button" aria-expanded="false" aria-controls="goalDockBody"><span>&#127919; Goals &amp; hours by mode</span><span class="chev">&#9662;</span></button>
+    <button id="goalDockToggle" class="goal-dock-toggle" type="button" aria-expanded="false" aria-controls="goalDockBody"><span>Progress</span><span class="chev">&#9662;</span></button>
     <div class="goal-dock-body" id="goalDockBody" hidden>
       <div id="modeHoursList"></div>
       <div class="mh-total" id="modeHoursTotal"></div>
       <div class="goal-strip" id="goalStrip">
-        <div class="goal-line"><span id="goalText">No active goal</span><button id="goalOpenBtn" class="goal-open" type="button">&#127919; Goals</button></div>
+        <div class="goal-line"><span id="goalText">No active goal</span><button id="goalOpenBtn" class="goal-open" type="button">Progress</button></div>
         <div class="goal-bar" id="goalBar" hidden><div class="goal-bar-fill" id="goalBarFill"></div></div>
       </div>
     </div>
@@ -1055,20 +1079,20 @@
 
   <div class="report-overlay" id="goalOverlay" hidden>
     <div class="goal-panel">
-      <div class="goal-head"><span>Training goals</span><button id="goalCloseBtn" class="goal-x" type="button" aria-label="Close">&#10005;</button></div>
+      <div class="goal-head"><span>Progress</span><button id="goalCloseBtn" class="goal-x" type="button" aria-label="Close">&#10005;</button></div>
       <div class="goal-new">
-        <div class="goal-sub">New goal</div>
+        <div class="goal-sub">New target</div>
         <div class="goal-mode" id="goalNewMode"></div>
         <div class="goal-fields">
           <label>Target hours<input type="number" id="goalHours" min="1" step="1" value="10000" inputmode="numeric"></label>
           <label>Name (optional)<input type="text" id="goalName" maxlength="40" placeholder="e.g. 10,000 h multiplication"></label>
         </div>
         <button id="goalCreateBtn" class="goal-primary" type="button">Create &amp; Begin</button>
-        <div class="goal-note">A goal tracks one mode. Settings (digits, accuracy, flash time) can change freely; the mode can't be switched during a goal session. Resume continues with your last settings.</div>
+        <div class="goal-note">A target tracks one mode. Settings (digits, accuracy, flash time) can change freely; the mode can't be switched during a session. Resume continues with your last settings.</div>
       </div>
-      <div class="goal-sub">Your goals</div>
+      <div class="goal-sub">Your targets</div>
       <div id="goalList"></div>
-      <button id="goalExportBtn" class="card-btn" type="button">Export goal sessions (CSV)</button>
+      <button id="goalExportBtn" class="card-btn" type="button">Export progress sessions (CSV)</button>
     </div>
   </div>
 
@@ -1171,7 +1195,7 @@
       <tr><th>Mode</th><th>Problem &rarr; answer</th><th>Settings</th></tr>
       <tr><td>SQ ROOT</td><td>4-digit number &rarr; its square root</td><td>sig figs 2&ndash;12</td></tr>
       <tr><td>DAY</td><td>date 1600&ndash;2100 &rarr; press 1&ndash;7 (Mon=1 &hellip; Sun=7)</td><td>none</td></tr>
-      <tr><td>RUTH</td><td>a number &rarr; its root</td><td>degree 2&ndash;50, root digits 1&ndash;6</td></tr>
+      <tr><td>RUTH</td><td>a number &rarr; its root</td><td>prime degree 2&ndash;97, root digits 1&ndash;6</td></tr>
       <tr><td>MEMORY</td><td>digits flash, then you type them back</td><td>digits 3&ndash;20, flash 0.5&ndash;10 s</td></tr>
       <tr><td>MULTIPLY</td><td>a &times; b &rarr; exact product</td><td>1st / 2nd digits 1&ndash;9</td></tr>
      </table>
@@ -1403,12 +1427,12 @@
     var g = activeGoal();
     var t;
     if(!g){
-      t = "No active goal";
+      t = "No active target";
       if(gel.bar && !gel.bar.hidden) gel.bar.hidden = true;
     } else {
       var live = (state.started && state.goalId === g.id) ? currentSessionElapsedMs() : 0;
       var ms = g.totalMs + live;
-      t = "\uD83C\uDFAF " + g.name + " \u00b7 " + fmtHours(ms) + " / " + fmtInt(g.targetHours) + " h";
+      t = g.name + " \u00b7 " + fmtHours(ms) + " / " + fmtInt(g.targetHours) + " h";
       gel.bar.hidden = false;
       gel.fill.style.width = goalPct(ms, g) + "%";
     }
@@ -1470,14 +1494,14 @@
   function applyGoalConfig(g){
     var c = g.cfg;
     state.mode = c.mode;
-    state.sqrtSigFigs = c.sqrtSigFigs; els.sqrtSigSlider.value = c.sqrtSigFigs; els.sqrtSigValue.textContent = String(c.sqrtSigFigs);
-    state.cubeDigits = c.cubeDigits; els.digitSlider.value = c.cubeDigits; els.digitValue.textContent = String(c.cubeDigits);
-    state.rutDeg = c.rutDeg || 3; document.getElementById("rutDeg").value = state.rutDeg; document.getElementById("rutDegValue").textContent = String(state.rutDeg);
-    state.mulDigitsA = c.mulDigitsA; els.mulDigitsASlider.value = c.mulDigitsA; els.mulDigitsAValue.textContent = String(c.mulDigitsA);
-    state.mulDigitsB = c.mulDigitsB; els.mulDigitsBSlider.value = c.mulDigitsB; els.mulDigitsBValue.textContent = String(c.mulDigitsB);
-    state.memoryDigits = c.memoryDigits; els.memDigitsSlider.value = c.memoryDigits; els.memDigitsValue.textContent = String(c.memoryDigits);
-    state.memoryTimeSec = c.memoryTimeSec; els.memTimeSlider.value = c.memoryTimeSec; els.memTimeValue.textContent = c.memoryTimeSec.toFixed(1) + "s";
+    state.sqrtSigFigs = c.sqrtSigFigs; els.sqrtSigValue.textContent = String(c.sqrtSigFigs);
+    state.cubeDigits = c.cubeDigits; els.digitValue.textContent = String(c.cubeDigits);
+    state.rutDeg = c.rutDeg || 3; state.mulDigitsA = c.mulDigitsA; els.mulDigitsAValue.textContent = String(c.mulDigitsA);
+    state.mulDigitsB = c.mulDigitsB; els.mulDigitsBValue.textContent = String(c.mulDigitsB);
+    state.memoryDigits = c.memoryDigits; els.memDigitsValue.textContent = String(c.memoryDigits);
+    state.memoryTimeSec = c.memoryTimeSec; els.memTimeValue.textContent = c.memoryTimeSec.toFixed(1) + "s";
     hideVirtualKeyboard();
+    syncParamUI();
     renderModeUI();
     renderStats();
     resetStage();
@@ -1514,7 +1538,7 @@
 
   function renderGoalPanel(){
     gel.newMode.textContent = modeName(state.mode);
-    if(!goals.length){ gel.list.innerHTML = '<div class="goal-note">No goals yet. Pick a mode on the trainer, then create one above.</div>'; return; }
+    if(!goals.length){ gel.list.innerHTML = '<div class="goal-note">No targets yet. Pick a mode on the trainer, then create one above.</div>'; return; }
     gel.list.innerHTML = goals.map(function(g){
       var live = (state.started && state.goalId === g.id) ? currentSessionElapsedMs() : 0;
       var ms = g.totalMs + live;
@@ -1565,7 +1589,7 @@
     else if(act === "stop"){ stopSession(); closeGoalPanel(); }
     else if(act === "del"){
       var g = findGoal(id);
-      if(g && window.confirm('Delete goal "' + g.name + '" and its progress totals? Past sessions stay in History.')){
+      if(g && window.confirm('Delete target "' + g.name + '" and its progress totals? Past sessions stay in History.')){
         if(state.started && state.goalId === id) stopSession();
         goals = goals.filter(function(x){ return x.id !== id; });
         if(state.activeGoalId === id){ state.activeGoalId = null; saveActiveGoal(); }
@@ -1970,6 +1994,8 @@
       if(Math.ceil(len / cpl) * size * 1.2 <= 300) break;
     }
     els.problemDisplay.style.fontSize = size + "px";
+    els.problemDisplay.style.maxHeight = "40vh";
+    els.problemDisplay.style.overflowY = "auto";
   }
 
   function renderModeUI(){
@@ -1983,6 +2009,8 @@
     els.weekdayButtons.hidden = state.mode !== "dayofweek";
     els.memProgress.classList.remove("active");
     els.problemDisplay.style.fontSize = "";
+    els.problemDisplay.style.maxHeight = "";
+    els.problemDisplay.style.overflowY = "";
 
     if(state.mode === "sqrt"){
       els.answerInput.inputMode = isMobile() ? "none" : "decimal";
@@ -3481,6 +3509,7 @@
     els.startStopBtn.textContent = "Stop";
     els.startStopBtn.classList.add("stop-state");
     startStopwatch();
+    renderPauseBtn();
     renderStats();
     if(state.liveTimer) clearInterval(state.liveTimer);
     state.liveTimer = setInterval(saveLive, 5000);
@@ -3503,8 +3532,11 @@
     state.goalId = null;
     renderStats();
     if(typeof renderTimePanel === "function") renderTimePanel();
+    var wasPaused = state.phase === "paused";
     enterIdle();
+    if(wasPaused) els.problemDisplay.textContent = state.pausedDisplay || "";
     els.hint.textContent = "Press Start to resume";
+    renderPauseBtn();
     updateGoalStrip();
   }
 
@@ -3528,66 +3560,106 @@
     }
   });
 
-  els.sqrtSigSlider.addEventListener("input", function(){
-    state.sqrtSigFigs = parseInt(els.sqrtSigSlider.value, 10);
-    els.sqrtSigValue.textContent = String(state.sqrtSigFigs);
-    if(state.mode === "sqrt"){
-      els.answerInput.placeholder = "Answer to " + state.sqrtSigFigs + " s.f.";
-      renderStats();
-      nextProblem();
-    }
+  // ===== PARAMETERS: steppers and degree chips =====
+  var RUTH_DEGREES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+  var PARAMS = {
+    sqrtSig:    { min: 2,   max: 12, step: 1,   mode: "sqrt",     get: function(){ return state.sqrtSigFigs; },   set: function(v){ state.sqrtSigFigs = v; } },
+    rootDigits: { min: 1,   max: 10, step: 1,   mode: "ruth",     get: function(){ return state.cubeDigits; },    set: function(v){ state.cubeDigits = v; } },
+    mulA:       { min: 1,   max: 9,  step: 1,   mode: "multiply", get: function(){ return state.mulDigitsA; },   set: function(v){ state.mulDigitsA = v; } },
+    mulB:       { min: 1,   max: 9,  step: 1,   mode: "multiply", get: function(){ return state.mulDigitsB; },   set: function(v){ state.mulDigitsB = v; } },
+    memDigits:  { min: 3,   max: 20, step: 1,   mode: "memory",   get: function(){ return state.memoryDigits; },  set: function(v){ state.memoryDigits = v; } },
+    memTime:    { min: 0.5, max: 10, step: 0.5, mode: "memory",   get: function(){ return state.memoryTimeSec; }, set: function(v){ state.memoryTimeSec = v; } }
+  };
+  function fmtParam(key){ var v = PARAMS[key].get(); return key === "memTime" ? v.toFixed(1) + "s" : String(v); }
+  function syncParamUI(){
+    var ids = { sqrtSig: "sqrtSigValue", rootDigits: "digitValue", mulA: "mulDigitsAValue", mulB: "mulDigitsBValue", memDigits: "memDigitsValue", memTime: "memTimeValue" };
+    Object.keys(ids).forEach(function(k){ var el = document.getElementById(ids[k]); if(el) el.textContent = fmtParam(k); });
+    var box = document.getElementById("rutDegChips");
+    if(box) Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(c){ c.classList.toggle("on", Number(c.getAttribute("data-deg")) === state.rutDeg); });
+  }
+  function stepParam(key, dir){
+    var P = PARAMS[key], cur = P.get();
+    var v = Math.round(Math.min(P.max, Math.max(P.min, cur + dir * P.step)) * 10) / 10;
+    if(v === cur) return;
+    P.set(v);
+    syncParamUI();
+    if(state.mode === P.mode){ renderModeUI(); renderStats(); nextProblem(); }
+  }
+  function buildRutDegChips(){
+    document.getElementById("rutDegChips").innerHTML = RUTH_DEGREES.map(function(n){
+      return '<button type="button" class="chip" data-deg="' + n + '">' + n + '</button>';
+    }).join("");
+  }
+  function setRutDeg(n){
+    state.rutDeg = n;
+    syncParamUI();
+    if(state.mode === "ruth"){ renderModeUI(); renderStats(); nextProblem(); }
+  }
+  document.addEventListener("click", function(e){
+    var chip = e.target.closest && e.target.closest("#rutDegChips .chip");
+    if(chip){ setRutDeg(Number(chip.getAttribute("data-deg"))); return; }
+    var btn = e.target.closest && e.target.closest(".stepper button");
+    if(btn){ stepParam(btn.parentNode.getAttribute("data-p"), Number(btn.getAttribute("data-d"))); }
   });
+  buildRutDegChips();
 
-  document.getElementById("rutDeg").addEventListener("input", function(){
-    state.rutDeg = parseInt(this.value, 10);
-    document.getElementById("rutDegValue").textContent = String(state.rutDeg);
-    if(state.mode === "ruth"){ renderStats(); nextProblem(); }
-  });
-
-  els.digitSlider.addEventListener("input", function(){
-    state.cubeDigits = parseInt(els.digitSlider.value, 10);
-    els.digitValue.textContent = String(state.cubeDigits);
-    if(state.mode === "ruth"){
-      renderStats();
-      nextProblem();
+  // ===== PAUSE: 2 pauses per rolling 2 hours; the 3rd ends the session =====
+  var PAUSE_KEY = "mmt_pauses_v1", PAUSE_WINDOW_MS = 2 * 3600 * 1000, PAUSE_MAX = 2;
+  function recentPauses(){
+    var now = Date.now(), a = [];
+    try{ var v = JSON.parse(window.localStorage.getItem(PAUSE_KEY) || "[]"); if(Array.isArray(v)) a = v; }catch(e){}
+    a = a.filter(function(t){ return now - t < PAUSE_WINDOW_MS; });
+    try{ window.localStorage.setItem(PAUSE_KEY, JSON.stringify(a)); }catch(e){}
+    return a;
+  }
+  function renderPauseBtn(){
+    var b = document.getElementById("pauseBtn");
+    if(!b) return;
+    b.hidden = !state.started;
+    if(state.phase === "paused"){ b.textContent = "Resume"; b.classList.add("on"); }
+    else { b.textContent = "Pause \u00b7 " + Math.max(0, PAUSE_MAX - recentPauses().length) + " left"; b.classList.remove("on"); }
+  }
+  function pauseSession(){
+    if(!state.started || state.phase === "paused") return;
+    var recent = recentPauses();
+    if(recent.length >= PAUSE_MAX){
+      stopSession();
+      els.hint.textContent = "Session ended: third pause within 2 hours.";
+      return;
     }
-  });
-
-  els.mulDigitsASlider.addEventListener("input", function(){
-    state.mulDigitsA = parseInt(els.mulDigitsASlider.value, 10);
-    els.mulDigitsAValue.textContent = String(state.mulDigitsA);
-    if(state.mode === "multiply"){
-      renderStats();
-      nextProblem();
-    }
-  });
-
-  els.mulDigitsBSlider.addEventListener("input", function(){
-    state.mulDigitsB = parseInt(els.mulDigitsBSlider.value, 10);
-    els.mulDigitsBValue.textContent = String(state.mulDigitsB);
-    if(state.mode === "multiply"){
-      renderStats();
-      nextProblem();
-    }
-  });
-
-  els.memDigitsSlider.addEventListener("input", function(){
-    state.memoryDigits = parseInt(els.memDigitsSlider.value, 10);
-    els.memDigitsValue.textContent = String(state.memoryDigits);
-    if(state.mode === "memory"){
-      renderStats();
-      nextProblem();
-    }
-  });
-
-  els.memTimeSlider.addEventListener("input", function(){
-    state.memoryTimeSec = parseFloat(els.memTimeSlider.value);
-    els.memTimeValue.textContent = state.memoryTimeSec.toFixed(1) + "s";
-    if(state.mode === "memory"){
-      renderStats();
-      nextProblem();
-    }
-  });
+    recent.push(Date.now());
+    try{ window.localStorage.setItem(PAUSE_KEY, JSON.stringify(recent)); }catch(e){}
+    flushGrace();
+    if(state.memoryTimeoutId){ clearTimeout(state.memoryTimeoutId); state.memoryTimeoutId = null; }
+    state.pausedPhase = state.phase;
+    state.pausedAt = performance.now();
+    state.pausedDisplay = els.problemDisplay.textContent;
+    state.pausedHint = els.hint.textContent;
+    state.phase = "paused";
+    pauseStopwatch();
+    els.problemDisplay.textContent = "Paused";
+    els.hint.textContent = "Paused. Press Resume to continue.";
+    els.answerInput.disabled = true;
+    setWeekdayButtonsDisabled(true);
+    updateActionButton();
+    renderPauseBtn();
+  }
+  function resumeSession(){
+    if(state.phase !== "paused") return;
+    var gap = performance.now() - state.pausedAt, pp = state.pausedPhase;
+    state.phase = pp;
+    if(pp === "answering") state.startTime += gap;
+    if(pp !== "reviewing") resumeStopwatch();
+    renderPauseBtn();
+    if(pp === "memory-showing"){ startMemoryShowing(); return; }
+    els.problemDisplay.textContent = state.pausedDisplay;
+    els.hint.textContent = state.pausedHint;
+    if(pp === "answering"){ els.answerInput.disabled = false; setWeekdayButtonsDisabled(false); showVirtualKeyboard(); focusAnswer(); }
+    updateActionButton();
+  }
+  function togglePause(){ if(state.phase === "paused") resumeSession(); else pauseSession(); }
+  document.getElementById("pauseBtn").addEventListener("click", togglePause);
+  syncParamUI();
 
   // ---------- fast mode ----------
   function fastEval(problem, typed){
@@ -3664,6 +3736,7 @@
       return;
     }
     if(e.target && e.target.tagName === "BUTTON") return;
+    if(state.phase === "paused") return;
     if(state.phase === "idle" || state.phase === "memory-showing") return;
     if(state.phase === "reviewing"){
       if(e.key === "Enter" || e.key === " "){
@@ -3890,6 +3963,7 @@
   buildWeekdayButtons();
   renderModeUI();
   renderFastToggle();
+  syncParamUI();
   renderStats();
   resetStage();
   tickStopwatch();
@@ -3921,6 +3995,7 @@ var EL={};Array.prototype.forEach.call(document.querySelectorAll('#cxPad .cxKc')
 var MODES=['SQ ROOT','DAY','RUTH','MEMORY','MULTIPLY'],PN=[1,0,2,2,2];
 var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var cfg={sf:10,cube:4,deg:3,memN:6,memT:6,mulA:3,mulB:2,fast:false};
+var PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('calckeCfg')||'{}'))}catch(e){}
 function PR(m,w){return m==0?['sf','sig figs',2,12]:m==2?(w==0?['deg','degree',2,50]:['cube','root digits',1,6]):m==3?(w==0?['memN','digits',3,20]:['memT','flash time',1,20]):(w==0?['mulA','1st digits',1,9]:['mulB','2nd digits',1,9])}
 function pv(m,w){var p=PR(m,w);return p[0]=='memT'?(cfg.memT*.5).toFixed(1)+' s':cfg[p[0]]}
@@ -3953,7 +4028,7 @@ function onKey(k){
   else if(k=='.'||k=='N'||k=='J'){if(np)which=(which+1)%np}
   else if(k=='U'){if(np)which=(which+np-1)%np}
   else if(k=='0'||k=='F')cfg.fast=!cfg.fast;
-  else if(k=='L'||k=='R'||k=='-'||k=='+'){var p=PR(mode,which),d=(k=='R'||k=='+')?1:-1;if(np)cfg[p[0]]=Math.min(p[3],Math.max(p[2],cfg[p[0]]+d))}
+  else if(k=='L'||k=='R'||k=='-'||k=='+'){var p=PR(mode,which),d=(k=='R'||k=='+')?1:-1;if(np){if(p[0]=='deg'){var pi=PRIMES.indexOf(cfg.deg);if(pi<0)pi=0;cfg.deg=PRIMES[Math.max(0,Math.min(PRIMES.length-1,pi+d))]}else cfg[p[0]]=Math.min(p[3],Math.max(p[2],cfg[p[0]]+d))}}
   else if(k=='P'){if(nA){prev='menu';st='report'}}
   else if(k=='E'||k=='T'){save();nA=nC=tSum=best=0;startProb()}
  }else if(st=='show'){if(k=='M'||k=='T')st='menu'}
