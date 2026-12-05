@@ -789,16 +789,10 @@
   .pause-btn:hover{ border-color:var(--accent); color:var(--text); }
   .pause-btn.on{ border-color:var(--success); color:var(--success); background:var(--success-soft); }
 
-  /* wide screens (laptop / desktop): practice on top, the rest below */
+  /* wide screens: full width, centred (practice on top, the rest below) */
   @media (min-width: 980px){
-    .app{ max-width:1240px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); column-gap:28px; align-items:start; }
-    .app > .topbar, .app > .get-app, .app > .tabs, .app > .session-bar, .app > .params,
-    .app > .controls, .app > .tbpanel, .app > .history, .app > .goal-dock{ grid-column:1 / -1; }
-    .app > .stage{ grid-column:1; border-bottom:1px solid var(--border); }
-    .app > .stats{ grid-column:2; align-self:center; display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--border); }
-    .app > .stats .stat{ border-left:none; padding:18px 10px; }
-    .app > .stats .stat:nth-child(even){ border-left:1px solid var(--border-soft); }
-    .app > .stats .stat:nth-child(n+3){ border-top:1px solid var(--border-soft); }
+    .app{ max-width:1240px; margin:0 auto; }
+    html.desktop .app{ max-width:1240px; margin:0 auto; }
   }
 
   /* ================= CALCULATOR VIEW (device simulator) ================= */
