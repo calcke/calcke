@@ -59,12 +59,6 @@
     gap:0;
   }
   html.desktop .app{ max-width:none; width:100%; padding-left:32px; padding-right:32px; }
-  @media (min-width:900px){
-    .app{ max-width:min(1200px,94vw); padding-left:40px; padding-right:40px; }
-  }
-  @media (min-width:1280px){
-    .app{ max-width:min(1320px,92vw); }
-  }
   .topbar{
     display:flex;
     align-items:baseline;
@@ -343,6 +337,8 @@
     border-left:1px solid var(--border-soft);
   }
   .stat:first-child{ border-left:none; }
+  .stats.live .stat:not(:first-child){ display:none; }
+  .stats.live .stat:first-child .stat-label{ letter-spacing:.04em; }
   .stat-value{
     font-family:var(--mono);
     font-variant-numeric:tabular-nums;
@@ -375,6 +371,24 @@
   }
   .controls button:hover{ color:var(--text); border-color:var(--accent); }
   #clearHistory:hover{ color:var(--error); border-color:var(--error); }
+
+  /* time trained + backup */
+  .tbpanel{ padding:6px 0 22px; border-bottom:1px solid var(--border); }
+  .tb-head{ font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:14px 0 10px; }
+  .tb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tb-cell{ background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px 6px; text-align:center; }
+  .tb-cell .v{ font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:clamp(14px,3.6vw,18px); font-weight:700; }
+  .tb-cell .l{ font-size:10.5px; color:var(--text-dim); margin-top:3px; }
+  .tb-modes{ margin-top:10px; font-size:12.5px; color:var(--text-dim); }
+  .tb-modes div{ display:flex; justify-content:space-between; gap:12px; padding:5px 2px; border-bottom:1px solid var(--border-soft); }
+  .tb-modes div span:last-child{ font-family:var(--mono); color:var(--text); }
+  .tb-status{ font-size:12.5px; color:var(--text-dim); margin-bottom:10px; }
+  .tb-status.warn{ color:var(--accent); font-weight:600; }
+  .tb-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .tb-actions button{ appearance:none; background:var(--surface); border:1px solid var(--border); color:var(--text-dim); font-family:var(--sans); font-size:13px; font-weight:600; padding:9px 14px; border-radius:6px; cursor:pointer; }
+  .tb-actions button:hover{ color:var(--text); border-color:var(--accent); }
+  .tb-actions button.primary{ background:var(--accent); color:#000; border-color:var(--accent); }
+  #tbText{ width:100%; box-sizing:border-box; margin-top:10px; min-height:90px; background:#000; color:var(--text); border:1px solid var(--border); border-radius:6px; font-family:var(--mono); font-size:11px; padding:8px; }
   #clearAllData:hover{ color:var(--error); border-color:var(--error); }
 
   .sess-bars{
@@ -706,9 +720,56 @@
   .vk-key.submit{ color:var(--success); border-color:var(--success); grid-column:1 / -1; font-size:18px; height:46px; }
   .card-btn{ appearance:none; background:var(--surface); border:1px solid var(--border); color:var(--accent); font-family:var(--sans); font-size:13px; font-weight:600; padding:10px 16px; border-radius:6px; cursor:pointer; margin:4px; }
   .card-btn:hover{ border-color:var(--accent); background:var(--accent-soft); }
+  .tab:disabled{ opacity:.45; cursor:not-allowed; }
+  .report-actions{ flex-wrap:wrap; }
+  .report-style{ display:flex; align-items:center; gap:10px; margin-top:16px; font-size:12px; color:#c9c9c9; font-family:var(--sans); }
+  .report-style select{ flex:1; background:#000; color:#fff; border:1px solid rgba(255,255,255,0.3); padding:9px 10px; font-size:13.5px; font-family:var(--sans); border-radius:0; }
+  .report-actions .report-btn{ min-width:0; }
+  .goal-strip{ margin:0 0 12px; padding:8px 12px; border:1px solid var(--border-soft); background:var(--surface); border-radius:8px; }
+  .goal-line{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--text-dim); font-family:var(--sans); }
+  .goal-line #goalText{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .goal-open{ appearance:none; flex:none; background:transparent; border:1px solid var(--border); color:var(--accent); font-family:var(--sans); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; cursor:pointer; }
+  .goal-open:hover{ border-color:var(--accent); background:var(--accent-soft); }
+  .goal-bar{ height:4px; background:var(--border-soft); border-radius:2px; margin-top:8px; overflow:hidden; }
+  .goal-bar-fill{ height:100%; width:0; background:var(--accent); }
+  .goal-panel{ background:#0a0a0a; border:1px solid rgba(255,255,255,0.12); max-width:460px; width:100%; max-height:90vh; overflow-y:auto; padding:22px 20px 20px; color:#fff; font-family:var(--sans); }
+  .goal-head{ display:flex; align-items:center; justify-content:space-between; font-size:18px; font-weight:800; margin-bottom:14px; }
+  .goal-x{ appearance:none; background:transparent; border:0; color:#fff; font-size:18px; cursor:pointer; padding:4px 8px; }
+  .goal-sub{ font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:16px 0 8px; }
+  .goal-new{ border:1px solid var(--border-soft); padding:12px; background:var(--surface); }
+  .goal-new .goal-sub{ margin-top:0; }
+  .goal-mode{ font-size:14px; font-weight:700; margin-bottom:10px; }
+  .goal-fields{ display:grid; gap:8px; margin-bottom:10px; }
+  .goal-fields label{ display:grid; gap:4px; font-size:11.5px; color:var(--text-faint); }
+  .goal-fields input{ background:#000; color:#fff; border:1px solid var(--border); padding:9px 10px; font-size:15px; font-family:var(--mono); border-radius:4px; width:100%; }
+  .goal-primary{ appearance:none; width:100%; background:var(--accent); color:#000; border:0; font-weight:800; font-size:14px; padding:12px; cursor:pointer; border-radius:4px; }
+  .goal-note{ font-size:11px; color:var(--text-faint); margin-top:8px; }
+  .goal-item{ border:1px solid var(--border-soft); padding:12px; margin-bottom:8px; background:var(--surface); }
+  .goal-item.active{ border-color:var(--accent); }
+  .goal-item h5{ margin:0 0 2px; font-size:14px; }
+  .goal-item .gl{ font-size:11.5px; color:var(--text-faint); margin-bottom:8px; }
+  .goal-item .gp{ font-family:var(--mono); font-size:13px; margin-bottom:6px; }
+  .goal-item .gs{ font-size:11.5px; color:var(--text-dim); margin-top:6px; }
+  .goal-acts{ display:flex; gap:8px; margin-top:10px; }
+  .goal-acts button{ appearance:none; flex:1; font-weight:700; font-size:12.5px; padding:9px; cursor:pointer; border-radius:4px; background:transparent; color:#fff; border:1px solid var(--border); }
+  .goal-acts button.go{ background:var(--accent); color:#000; border-color:var(--accent); }
+  .goal-acts button.del{ flex:none; color:var(--error); border-color:var(--error); }
   .get-app{ display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; padding:8px 12px; border-bottom:1px solid var(--border-soft); background:var(--surface); font-family:var(--sans); font-size:12px; color:var(--text-faint); }
   .get-app a{ color:var(--accent); border:1px solid var(--border); border-radius:6px; padding:6px 12px; font-weight:600; text-decoration:none; }
   .get-app a:hover{ border-color:var(--accent); background:var(--accent-soft); }
+
+  /* goals + hours by mode: collapsed dock at the bottom of the page */
+  .goal-dock{ margin-top:26px; border:1px solid var(--border-soft); border-radius:8px; background:var(--surface); overflow:hidden; }
+  .goal-dock-toggle{ appearance:none; width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:0; color:var(--text-dim); font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:.02em; padding:13px 14px; cursor:pointer; }
+  .goal-dock-toggle:hover{ color:var(--text); }
+  .goal-dock-toggle .chev{ color:var(--accent); transition:transform .2s ease; }
+  .goal-dock.open .goal-dock-toggle .chev{ transform:rotate(180deg); }
+  .goal-dock-body{ padding:4px 14px 14px; border-top:1px solid var(--border-soft); }
+  .goal-dock-body .goal-strip{ margin:12px 0 0; }
+  .mh-row{ display:flex; justify-content:space-between; gap:12px; padding:9px 2px; border-bottom:1px solid var(--border-soft); font-size:13px; color:var(--text-dim); }
+  .mh-row b{ font-family:var(--mono); font-weight:700; color:var(--text); }
+  .mh-total{ display:flex; justify-content:space-between; gap:12px; padding:10px 2px 0; font-size:12.5px; color:var(--text-faint); }
+  .mh-total span:last-child{ font-family:var(--mono); color:var(--accent); font-weight:700; }
 
   /* ================= CALCULATOR VIEW (device simulator) ================= */
   body.calc-on{ overflow:hidden; }
@@ -722,23 +783,23 @@
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
       radial-gradient(ellipse at 50% 25%,#3b4046 0%,#171a1d 70%,#0e1012 100%); }
   #calcView *{ box-sizing:border-box; }
-  #cxStage{ width:min(94vw,calc(94vh*.438)); aspect-ratio:78/178; container-type:inline-size; position:relative; flex-shrink:0; }
-  @supports (height:1dvh){ #cxStage{ width:min(94vw,calc(94dvh*.438)); } }
+  #cxStage{ width:min(94vw,calc(94vh*.412)); aspect-ratio:666/1616; container-type:inline-size; position:relative; flex-shrink:0; }
+  @supports (height:1dvh){ #cxStage{ width:min(94vw,calc(94dvh*.412)); } }
   #cxDev{ width:100%; height:100%; perspective:220cqw; }
   #cxFlip{ position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.3,.1,.2,1); }
   #cxFlip.flipped{ transform:rotateY(180deg); }
-  .cxFace{ position:absolute; inset:0; border-radius:6cqw; -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  .cxFace{ position:absolute; inset:0; border-radius:8cqw; -webkit-backface-visibility:hidden; backface-visibility:hidden;
     background:
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
       linear-gradient(155deg,#363a41 0%,#212428 45%,#17191c 100%);
     box-shadow:0 0 0 .35cqw #090a0c,0 0 0 .7cqw #ffffff0c,0 5cqw 9cqw #000d,0 1cqw 2.5cqw #000a,
       inset 0 .5cqw .7cqw #ffffff22,inset 0 -.9cqw 1.4cqw #0009; }
-  .cxFront{position:absolute; inset:0; padding:0;}
-  .cxBack{ transform:rotateY(180deg); background-position:0 0,0 0; padding:8cqw 7.5cqw 6cqw; display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+  .cxFront{ display:flex; flex-direction:column; padding:9.5cqw 6cqw 7cqw; }
+  .cxBack{ transform:rotateY(180deg); background-position:0 0,0 0; padding:9.5cqw 6cqw 7cqw; display:flex; flex-direction:column; align-items:center; cursor:pointer; }
   #cxFlip.flipped .cxFront{ pointer-events:none; }
   #cxFlip:not(.flipped) .cxBack{ pointer-events:none; }
 
-  .cxBrand{position:absolute; top:4.2cqw; left:0; right:0; display:flex; justify-content:center; align-items:baseline; gap:2cqw; margin:0; transform:translateX(-10.3cqw);}
+  .cxBrand{ display:flex; justify-content:center; align-items:baseline; gap:2cqw; margin-bottom:3.4cqw; }
   .cxBrand b{ font-size:5.4cqw; font-weight:600; letter-spacing:.35cqw; color:#dde3e7; text-shadow:0 -.12cqw 0 #000b,0 .15cqw 0 #ffffff18; }
   .cxBrand i{ font-style:normal; font-size:2.1cqw; color:#7d8892; letter-spacing:.3cqw; }
   .cxScrew{ position:absolute; width:3.6cqw; height:3.6cqw; border-radius:50%;
@@ -748,35 +809,38 @@
   .cxS1{ left:3.9cqw; top:3.9cqw; } .cxS2{ right:3.9cqw; top:3.9cqw; } .cxS3{ left:3.9cqw; bottom:3.9cqw; } .cxS4{ right:3.9cqw; bottom:3.9cqw; }
 
   /* the hidden dot */
-  .cxDot{position:absolute; top:4cqw; right:9cqw; width:7cqw; height:7cqw; padding:0; border:0; background:none; cursor:pointer; z-index:3;}
+  .cxDot{ position:absolute; top:9.4cqw; right:21cqw; width:7cqw; height:7cqw; padding:0; border:0; background:none; cursor:pointer; z-index:3; }
   .cxDot::before{ content:""; position:absolute; left:50%; top:50%; width:1.3cqw; height:1.3cqw; margin:-.65cqw 0 0 -.65cqw; border-radius:50%;
     background:#16181b; box-shadow:inset 0 .15cqw .2cqw #000,0 .12cqw 0 #ffffff14; }
 
-  .cxSeam{ position:absolute; left:1.4cqw; right:1.4cqw; bottom:2.1cqw; height:.45cqw; border-radius:1cqw; background:linear-gradient(90deg,#0000,#e0a526 6%,#e0a526 94%,#0000); opacity:.9; box-shadow:0 0 .6cqw #e0a52655; }
-  .cxBezel{position:absolute; left:9.2cqw; top:18.9cqw; width:81.5cqw; padding:3.6cqw 1.75cqw; border-radius:2.4cqw; background:none; box-shadow:none;}
-  .cxWin{position:relative; width:78cqw; height:46.8cqw; overflow:hidden; background:#d5d9cc; box-shadow:none;}
+  .cxBezel{ background:linear-gradient(#040505,#0d0f10); border-radius:2.4cqw; padding:3cqw 3cqw 1.6cqw;
+    box-shadow:inset 0 0 0 .25cqw #ffffff12,inset 0 .5cqw 1cqw #000,0 .3cqw 0 #ffffff12,0 -.2cqw 0 #0008; }
+  .cxWin{ position:relative; aspect-ratio:400/240; border-radius:.6cqw; overflow:hidden; background:#d5d9cc; box-shadow:0 0 0 .3cqw #000,inset 0 0 1.4cqw #000a; }
   .cxWin canvas{ width:100%; height:100%; display:block; }
   .cxWin::after{ content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(112deg,#ffffff38 0%,#ffffff00 36%,#ffffff00 62%,#ffffff12 100%),radial-gradient(ellipse at 50% 50%,#0000 65%,#0002 100%); }
-  .cxBzCap{display:none;}
+  .cxBzCap{ text-align:center; font-size:1.7cqw; letter-spacing:.35cqw; color:#3b4349; padding-top:1.2cqw; }
 
-  .cxTag{position:absolute; top:76.5cqw; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:1.2cqw; font-size:2.1cqw; letter-spacing:.2cqw; color:#76808a; text-shadow:0 .12cqw 0 #000a; margin:0; transform:translateX(-10.3cqw);}
+  .cxTag{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4cqw;
+    font-size:2.3cqw; letter-spacing:.25cqw; color:#76808a; text-shadow:0 .12cqw 0 #000a; min-height:6cqw; }
   .cxTag hr{ width:30cqw; border:0; height:.3cqw; background:linear-gradient(90deg,#0000,#00000099,#0000); margin:0; }
 
-  .cxPad{position:absolute; left:11.4cqw; top:93.6cqw; width:76.8cqw; display:grid; grid-template-columns:repeat(4,19.2cqw); grid-auto-rows:19.2cqw; margin:0;}
-  .cxKc{ position:relative; touch-action:none; cursor:pointer; }
-  .cxSh{ position:absolute; top:.4cqw; left:-3cqw; right:-3cqw; height:2.6cqw; line-height:2.6cqw; text-align:center; font-size:2.2cqw; font-weight:700; letter-spacing:.06cqw; white-space:nowrap; color:#e0a526; text-shadow:0 .08cqw 0 #000c; }
-  .cxWell{ position:absolute; left:50%; top:3.2cqw; transform:translateX(-50%); width:15.8cqw; height:15.8cqw; border-radius:2cqw; background:#08090a;
-    display:flex; justify-content:center; align-items:center; box-shadow:inset 0 .5cqw .9cqw #000,0 .2cqw 0 #ffffff16,0 -.15cqw 0 #0009; }
-  .cxKey{width:14.6cqw; height:14.6cqw; border-radius:1.7cqw; display:flex; align-items:center; justify-content:center; font:700 4.3cqw Arial,Helvetica,sans-serif; letter-spacing:.05cqw; color:#1c2023; text-shadow:0 .08cqw 0 #ffffff55; background:linear-gradient(#f3ecda,#d8cfb7); box-shadow:0 1.1cqw 0 #8f8772,0 1.7cqw 1.7cqw #000b,inset 0 .2cqw .3cqw #ffffff77; transition:transform .045s,box-shadow .045s;}
-  .cxKey.fn{ color:#f1ecde; text-shadow:0 -.08cqw 0 #000a; background:radial-gradient(ellipse at 50% 20%,#ffffff1c,#ffffff00 60%),linear-gradient(#3b4046,#24282c); box-shadow:0 1cqw 0 #060708,0 1.5cqw 1.4cqw #000b,inset 0 .25cqw .3cqw #ffffff22,inset 0 -.4cqw .5cqw #0007; }
-  .cxKey.acc{font-size:3.2cqw; letter-spacing:.04cqw; white-space:nowrap; color:#1c1405; text-shadow:0 .08cqw 0 #ffffff40; background:linear-gradient(#f0b53a,#c98a22); box-shadow:0 1.1cqw 0 #7d5312,0 1.7cqw 1.7cqw #000b,inset 0 .2cqw .3cqw #ffffff44;}
-  .cxKey.go{font-size:2.9cqw; letter-spacing:0; white-space:nowrap; color:#0f1a13; text-shadow:0 .08cqw 0 #ffffff30; background:linear-gradient(#3fae7c,#1f7150); box-shadow:0 1.1cqw 0 #123f2e,0 1.7cqw 1.7cqw #000b,inset 0 .2cqw .3cqw #ffffff33;}
-  .cxKey.rst{font-size:2.9cqw; letter-spacing:0; white-space:nowrap; color:#f1ecde; text-shadow:0 -.08cqw 0 #000a; background:linear-gradient(#bf4d43,#7f2c26); box-shadow:0 1.1cqw 0 #4f1a16,0 1.7cqw 1.7cqw #000b,inset 0 .2cqw .3cqw #ffffff33;}
-  .cxKc[data-id="RESET"] .cxKey{font-size:2.9cqw; letter-spacing:0; white-space:nowrap;}
-  .cxKey.go{ font-size:2.9cqw; }
-  .cxKey.ar{ font-size:3.6cqw; }
-  .cxKc.dn .cxKey{ transform:translateY(.8cqw); filter:brightness(.9);
+  .cxPad{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:23.2cqw; }
+  .cxKc{ position:relative; display:flex; flex-direction:column; align-items:center; touch-action:none; cursor:pointer; }
+  .cxSh{ height:4.4cqw; line-height:4.4cqw; font-size:2cqw; font-weight:700; letter-spacing:.08cqw; white-space:nowrap; color:#efc04a; text-shadow:0 .1cqw 0 #000a; }
+  .cxWell{ width:17.8cqw; height:15.2cqw; margin-top:.2cqw; border-radius:2.1cqw; background:#08090a; padding-top:.5cqw;
+    display:flex; justify-content:center; align-items:flex-start; box-shadow:inset 0 .5cqw .9cqw #000,0 .2cqw 0 #ffffff16,0 -.15cqw 0 #0009; }
+  .cxKey{ width:16.2cqw; height:13.4cqw; border-radius:1.9cqw; display:flex; align-items:center; justify-content:center;
+    font:700 3.3cqw Arial,Helvetica,sans-serif; letter-spacing:.1cqw; color:#eef1f3; text-shadow:0 -.1cqw 0 #0008;
+    background:radial-gradient(ellipse at 50% 22%,#ffffff22,#ffffff00 62%),linear-gradient(#5a6068,#3d4247);
+    box-shadow:0 1.1cqw 0 #040506,0 1.7cqw 1.7cqw #000b,inset 0 .25cqw .3cqw #ffffff33,inset 0 -.45cqw .6cqw #0007;
+    transition:transform .045s,box-shadow .045s; }
+  .cxKey.fn{ background:radial-gradient(ellipse at 50% 22%,#ffffff1a,#ffffff00 62%),linear-gradient(#3a3e44,#25282c); }
+  .cxKey.acc{ color:#1c1405; text-shadow:0 .1cqw 0 #ffffff40; background:radial-gradient(ellipse at 50% 22%,#fff5,#fff0 62%),linear-gradient(#e6ad32,#b9801a); }
+  .cxKey.go{ background:radial-gradient(ellipse at 50% 22%,#ffffff2a,#ffffff00 62%),linear-gradient(#34986f,#1e6b4f); }
+  .cxKey.rst{ background:radial-gradient(ellipse at 50% 22%,#ffffff2a,#ffffff00 62%),linear-gradient(#b3413a,#7a2520); font-size:2.9cqw; }
+  .cxKey.ar{ font-size:2.9cqw; }
+  .cxKc.dn .cxKey{ transform:translateY(.95cqw); filter:brightness(.9);
     box-shadow:0 .15cqw 0 #040506,0 .3cqw .6cqw #000b,inset 0 .25cqw .3cqw #ffffff22,inset 0 -.3cqw .4cqw #0006; }
 
   /* rear face */
@@ -788,12 +852,7 @@
     background:repeating-linear-gradient(0deg,#15171a 0 .7cqw,#2c3035 .7cqw 1.4cqw); box-shadow:inset 0 0 1cqw #000a; }
   .cxBatt span{ font-size:3cqw; letter-spacing:.3cqw; color:#9aa4ad; font-weight:700; }
   .cxBatt em{ font-style:normal; font-size:2.2cqw; letter-spacing:.25cqw; color:#6c7680; margin-top:1.4cqw; }
-  .cxBkInfo{ position:absolute; left:0; right:0; bottom:24cqw; text-align:center; font-size:2.3cqw; line-height:1.9; letter-spacing:.25cqw; color:#6e7882; }
-  .cxBkBody{ position:relative; width:100%; flex:1; margin-top:4cqw; }
-  .cxGripL,.cxGripR{ position:absolute; top:14cqw; width:4.2cqw; height:58cqw; border-radius:2cqw; background:repeating-linear-gradient(0deg,#15171a 0 .7cqw,#2c3035 .7cqw 1.4cqw); box-shadow:inset 0 0 1cqw #000a,0 .2cqw 0 #ffffff10; }
-  .cxGripL{ left:3cqw; } .cxGripR{ right:3cqw; }
-  .cxEyelet{ position:absolute; left:50%; top:1cqw; width:5.2cqw; height:5.2cqw; margin-left:-2.6cqw; border-radius:50%; background:#050607; box-shadow:inset 0 .3cqw .6cqw #000,0 0 0 .5cqw #2b2f35; }
-  .cxMagnet{ position:absolute; left:50%; top:62cqw; width:9cqw; height:9cqw; margin:-4.5cqw 0 0 -4.5cqw; border-radius:50%; background:radial-gradient(circle at 35% 30%,#c9ced4,#6b7177 72%); box-shadow:inset 0 0 .5cqw #0008,0 0 0 .3cqw #000; }
+  .cxBkInfo{ margin-top:7cqw; text-align:center; font-size:2.3cqw; line-height:1.9; letter-spacing:.25cqw; color:#6e7882; }
   .cxBkPort{ position:absolute; left:50%; bottom:14cqw; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:1.6cqw; }
   .cxUsb{ position:relative; width:14cqw; height:4cqw; border-radius:2cqw; background:#050607; box-shadow:inset 0 .35cqw .7cqw #000,0 .2cqw 0 #ffffff16; }
   .cxUsb::after{ content:""; position:absolute; left:12%; right:12%; top:40%; height:20%; border-radius:1cqw; background:linear-gradient(#8a9097,#4a4f55); }
@@ -821,23 +880,6 @@
   .cxBtn:hover{ border-color:#efc04a; }
   .cxBtn small{ display:block; font-weight:400; color:#8c98a3; font-size:2.6cqw; margin-top:.5cqw; }
   .cxMuted{ color:#8c98a3; }
-  .cxKc[data-id="RESET"] .cxWell{background:transparent; box-shadow:none;}
-  .cxKc[data-id="SHIFT"] .cxWell{background:transparent; box-shadow:none;}
-  .cxKc[data-id="SUBMIT"] .cxWell{background:transparent; box-shadow:none;}
-
-  /* ---- voice mode ---- */
-  .session-bar{ flex-wrap:wrap; }
-  .fast-toggle:disabled{ opacity:.4; cursor:not-allowed; }
-  .voice-row{ display:flex; flex-direction:column; align-items:center; gap:6px; margin:-4px 0 14px; }
-  .mic-btn{
-    appearance:none; border:1px solid var(--border); background:var(--surface-2); color:var(--text-dim);
-    font-family:var(--sans); font-size:14px; font-weight:700; padding:10px 18px; border-radius:999px; cursor:pointer;
-  }
-  .mic-btn:hover{ border-color:var(--accent); }
-  .mic-btn.listening{ border-color:var(--success); color:var(--success); background:var(--success-soft); animation:micPulse 1.4s ease-in-out infinite; }
-  .mic-btn.speaking{ border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
-  @keyframes micPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(0,230,118,.35); } 50%{ box-shadow:0 0 0 8px rgba(0,230,118,0); } }
-  .heard{ min-height:1.2em; font-size:13px; color:var(--text-faint); text-align:center; max-width:100%; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -857,15 +899,15 @@
   <nav class="tabs">
     <button class="tab active" data-mode="sqrt" type="button">Square root</button>
     <button class="tab" data-mode="dayofweek" type="button">Day of week</button>
-    <button class="tab" data-mode="cuberoot" type="button">Cube root</button>
+    <button class="tab" data-mode="ruth" type="button">Ruth</button>
     <button class="tab" data-mode="memory" type="button">Memory span</button>
     <button class="tab" data-mode="multiply" type="button">Multiplication</button>
   </nav>
 
+
   <div class="session-bar">
     <button id="startStopBtn" class="start-btn" type="button">Start</button>
     <button id="fastToggle" class="fast-toggle" type="button" aria-pressed="false">Fast: Off</button>
-    <button id="voiceToggle" class="fast-toggle" type="button" aria-pressed="false">Voice: Off</button>
     <div class="stopwatch" id="stopwatch">00:00.0</div>
   </div>
 
@@ -876,6 +918,9 @@
   </div>
 
   <div class="params" id="paramsCube" hidden>
+    <label for="rutDeg">Degree</label>
+    <input type="range" id="rutDeg" min="2" max="50" value="3">
+    <span id="rutDegValue">3</span>
     <label for="digitSlider">Root digits</label>
     <input type="range" id="digitSlider" min="1" max="10" value="5">
     <span id="digitValue">5</span>
@@ -899,19 +944,9 @@
     <span id="memTimeValue">3.0s</span>
   </div>
 
-  <div class="params" id="paramsVoice" hidden>
-    <label for="voiceRate">Voice speed</label>
-    <input type="range" id="voiceRate" min="0.7" max="1.6" step="0.1" value="1">
-    <span id="voiceRateValue">1.0&times;</span>
-  </div>
-
   <main class="stage">
     <div class="problem" id="problemDisplay">4,761</div>
     <div class="mem-progress" id="memProgress"><div class="mem-progress-fill" id="memProgressFill"></div></div>
-    <div class="voice-row" id="voiceRow" hidden>
-      <button type="button" id="micBtn" class="mic-btn"></button>
-      <div class="heard" id="heardText" aria-live="polite"></div>
-    </div>
     <div class="answer-row">
       <input type="text" id="answerInput" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" enterkeyhint="go" placeholder="Answer">
     </div>
@@ -937,6 +972,28 @@
     <button id="exportCsv" type="button">Export CSV</button>
     <button id="clearHistory" type="button">Clear history</button>
     <button id="clearAllData" type="button">Clear all data</button>
+  </section>
+
+  <section class="tbpanel" id="tbPanel">
+    <div class="tb-head">Time trained</div>
+    <div class="tb-grid">
+      <div class="tb-cell"><div class="v" id="tbToday">0m</div><div class="l">Today</div></div>
+      <div class="tb-cell"><div class="v" id="tbWeek">0m</div><div class="l">Last 7 days</div></div>
+      <div class="tb-cell"><div class="v" id="tbAll">0m</div><div class="l">All time</div></div>
+      <div class="tb-cell"><div class="v" id="tbCount">0</div><div class="l">Sessions</div></div>
+    </div>
+    <div class="tb-modes" id="tbModes"></div>
+    <div class="tb-head">Backup</div>
+    <div class="tb-status" id="tbStatus"></div>
+    <div class="tb-actions">
+      <button type="button" id="tbBackup" class="primary">Back up now</button>
+      <button type="button" id="tbCopy">Copy backup</button>
+      <button type="button" id="tbRestore">Restore from file</button>
+      <button type="button" id="tbPaste">Paste to restore</button>
+    </div>
+    <input type="file" id="tbFile" accept=".json,application/json,text/plain" hidden>
+    <textarea id="tbText" hidden spellcheck="false" placeholder="Paste backup text here, then press Restore"></textarea>
+    <div class="tb-actions" id="tbTextRow" hidden><button type="button" id="tbTextGo" class="primary">Restore</button></div>
   </section>
 
   <section class="history" id="historySection" hidden>
@@ -984,6 +1041,37 @@
     </div>
   </section>
 
+  <section class="goal-dock" id="goalDock">
+    <button id="goalDockToggle" class="goal-dock-toggle" type="button" aria-expanded="false" aria-controls="goalDockBody"><span>&#127919; Goals &amp; hours by mode</span><span class="chev">&#9662;</span></button>
+    <div class="goal-dock-body" id="goalDockBody" hidden>
+      <div id="modeHoursList"></div>
+      <div class="mh-total" id="modeHoursTotal"></div>
+      <div class="goal-strip" id="goalStrip">
+        <div class="goal-line"><span id="goalText">No active goal</span><button id="goalOpenBtn" class="goal-open" type="button">&#127919; Goals</button></div>
+        <div class="goal-bar" id="goalBar" hidden><div class="goal-bar-fill" id="goalBarFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="report-overlay" id="goalOverlay" hidden>
+    <div class="goal-panel">
+      <div class="goal-head"><span>Training goals</span><button id="goalCloseBtn" class="goal-x" type="button" aria-label="Close">&#10005;</button></div>
+      <div class="goal-new">
+        <div class="goal-sub">New goal</div>
+        <div class="goal-mode" id="goalNewMode"></div>
+        <div class="goal-fields">
+          <label>Target hours<input type="number" id="goalHours" min="1" step="1" value="10000" inputmode="numeric"></label>
+          <label>Name (optional)<input type="text" id="goalName" maxlength="40" placeholder="e.g. 10,000 h multiplication"></label>
+        </div>
+        <button id="goalCreateBtn" class="goal-primary" type="button">Create &amp; Begin</button>
+        <div class="goal-note">A goal tracks one mode. Settings (digits, accuracy, flash time) can change freely; the mode can't be switched during a goal session. Resume continues with your last settings.</div>
+      </div>
+      <div class="goal-sub">Your goals</div>
+      <div id="goalList"></div>
+      <button id="goalExportBtn" class="card-btn" type="button">Export goal sessions (CSV)</button>
+    </div>
+  </div>
+
   <div class="report-overlay" id="reportOverlay" hidden>
     <div class="report-card" id="reportCard">
       <div class="report-top">
@@ -1009,8 +1097,18 @@
       <div class="report-section-title">Outcome breakdown</div>
       <div id="reportBreakdown"></div>
       <div class="report-compare" id="reportCompare"></div>
+      <div class="report-style"><label for="reportStyle">Card style</label>
+        <select id="reportStyle">
+          <option value="scoreboard">Scoreboard</option>
+          <option value="mosaic">Mosaic</option>
+          <option value="pace">Pace curve</option>
+          <option value="paper">Paper</option>
+          <option value="classic">Classic</option>
+        </select>
+      </div>
       <div class="report-actions">
-        <button id="reportDownloadBtn" class="report-btn ghost" type="button">Download PNG</button>
+        <button id="reportDownloadBtn" class="report-btn ghost" type="button">PNG 9:16</button>
+        <button id="reportDownloadBtn43" class="report-btn ghost" type="button">PNG 3:4</button>
         <button id="reportCloseBtn" class="report-btn primary" type="button">Continue</button>
       </div>
     </div>
@@ -1023,11 +1121,11 @@
 
   <!-- FRONT -->
   <div class="cxFace cxFront">
-   <i class="cxSeam"></i>
+   <i class="cxScrew cxS1"></i><i class="cxScrew cxS2"></i><i class="cxScrew cxS3"></i><i class="cxScrew cxS4"></i>
    <div class="cxBrand"><b>calcke</b><i>REV A</i></div>
    <button class="cxDot" id="cxDot" type="button" aria-label="Info"></button>
    <div class="cxBezel"><div class="cxWin"><canvas id="cxScr" width="800" height="480"></canvas></div><div class="cxBzCap">MEMORY LCD &middot; 400 &times; 240</div></div>
-   <div class="cxTag"><span>Mental math training calculator</span><span>Others give you answers. This one makes you find them.</span></div>
+   <div class="cxTag"><hr>mental maths that never gives the answer<hr></div>
    <div class="cxPad" id="cxPad"></div>
 
    <!-- hidden info sheet -->
@@ -1036,7 +1134,7 @@
     <div class="cxSheetBody">
      <div class="cxOpts">
       <button class="cxBtn" id="cxToNormal" type="button">Switch to normal mode<small>The full trainer with charts, history and reports</small></button>
-      <button class="cxBtn" id="cxFlipBtn" type="button">Turn the device over<small>See the back: four screws, grip, USB-C</small></button>
+      <button class="cxBtn" id="cxFlipBtn" type="button">Turn the device over<small>See the back: battery door and USB-C</small></button>
       <button class="cxBtn" id="cxSnd" type="button">Key sound: on</button>
      </div>
 
@@ -1047,20 +1145,15 @@
      <p>Digits and <b>.</b> as printed &middot; <b>Enter</b> SUBMIT &middot; <b>Backspace</b> DEL &middot; <b>M</b> MODE &middot; <b>S</b> SHIFT &middot; arrow keys &middot; <b>Esc</b> RESET.</p>
 
      <h3>SHIFT LAYER</h3>
-     <p>Tap SHIFT, then a key within 4 seconds. Tap SHIFT again to cancel. The amber text above a key is its SHIFT function. A key with no amber text just types as normal.</p>
+     <p>Tap SHIFT, then a key within 4 seconds. Tap SHIFT again to cancel. The yellow text above a key is its SHIFT function.</p>
      <table>
       <tr><th>SHIFT +</th><th>Does</th></tr>
-      <tr><td>0 OFF</td><td>Sleep. Any key wakes it</td></tr>
-      <tr><td>1 PAUSE</td><td>Pause or resume the round timer</td></tr>
-      <tr><td>2 STATS</td><td>Session report (attempts, accuracy, average, best)</td></tr>
-      <tr><td>. 6174</td><td>Kaprekar's constant</td></tr>
-      <tr><td>3 TIMER</td><td>Show or hide the timer during a round</td></tr>
-      <tr><td>4 HISTORY</td><td>Answers this session. LEFT / RIGHT scroll</td></tr>
-      <tr><td>6 NEW</td><td>Start a new session</td></tr>
-      <tr><td>8 CLOCK</td><td>Date and time</td></tr>
-      <tr><td>9 MISTAKES</td><td>Problems you got wrong this session. LEFT / RIGHT scroll</td></tr>
-      <tr><td>DEL CLEAR ALL</td><td>Clear the session, its history and mistakes</td></tr>
-      <tr><td>LEFT PREV / RIGHT NEXT</td><td>Previous or next mode (in the menu), or scroll a list</td></tr>
+      <tr><td>7 START/STOP</td><td>Start from the menu or result screen; quit from a problem or memorise screen</td></tr>
+      <tr><td>8 FAST</td><td>Toggle auto-submit</td></tr>
+      <tr><td>9 REPORT</td><td>Show the session report</td></tr>
+      <tr><td>4 PARAM+</td><td>Increase the selected setting</td></tr>
+      <tr><td>5 PARAM&minus;</td><td>Decrease the selected setting</td></tr>
+      <tr><td>6 JUMP</td><td>Next setting</td></tr>
      </table>
 
      <h3>MENU</h3>
@@ -1078,7 +1171,7 @@
       <tr><th>Mode</th><th>Problem &rarr; answer</th><th>Settings</th></tr>
       <tr><td>SQ ROOT</td><td>4-digit number &rarr; its square root</td><td>sig figs 2&ndash;12</td></tr>
       <tr><td>DAY</td><td>date 1600&ndash;2100 &rarr; press 1&ndash;7 (Mon=1 &hellip; Sun=7)</td><td>none</td></tr>
-      <tr><td>CUBE RT</td><td>a cube &rarr; its cube root</td><td>root digits 1&ndash;6</td></tr>
+      <tr><td>RUTH</td><td>a number &rarr; its root</td><td>degree 2&ndash;50, root digits 1&ndash;6</td></tr>
       <tr><td>MEMORY</td><td>digits flash, then you type them back</td><td>digits 3&ndash;20, flash 0.5&ndash;10 s</td></tr>
       <tr><td>MULTIPLY</td><td>a &times; b &rarr; exact product</td><td>1st / 2nd digits 1&ndash;9</td></tr>
      </table>
@@ -1088,7 +1181,7 @@
       <li>Type digits (up to 22). DEL removes the last one.</li>
       <li>SUBMIT checks your answer (needs at least one digit).</li>
       <li>FAST on: auto-submits once you've typed as many characters as the key has.</li>
-      <li>Quit to the menu: MODE twice within 1.5 s.</li>
+      <li>Quit to the menu: MODE twice within 1.5 s, or SHIFT+7.</li>
      </ul>
 
      <h3>RESULT SCREEN</h3>
@@ -1096,11 +1189,11 @@
       <li><b>CORRECT</b> exact match</li>
       <li><b>CLOSE</b> (SQ ROOT only) within 0.01%</li>
       <li><b>WRONG</b> anything else</li>
-      <li>SUBMIT next &middot; MODE menu &middot; SHIFT+2 stats</li>
+      <li>SUBMIT next &middot; MODE menu &middot; SHIFT+9 report</li>
      </ul>
 
      <h3>HARDWARE</h3>
-     <p>Display: 400 &times; 240 memory LCD over SPI (SCLK 18, SI 23, SCS 17, DISP 19, pump SD 22). Key matrix: rows GPIO 13, 14, 25, 26, 27; columns GPIO 32, 33, 4, 35. Power: LiPo 503040 (5 &times; 30 &times; 40 mm), charged over USB-C. SWD programming pads on the board.</p>
+     <p>Display: 400 &times; 240 memory LCD over SPI (SCLK 18, SI 23, SCS 17, DISP 19, pump SD 22). Key matrix: rows GPIO 13, 14, 25, 26, 27; columns GPIO 32, 33, 4, 35. Power: 2&times;AAA or USB-C. SWD programming pads on the board.</p>
     </div>
    </div>
   </div>
@@ -1109,8 +1202,9 @@
   <div class="cxFace cxBack" id="cxBack">
    <i class="cxScrew cxS1"></i><i class="cxScrew cxS2"></i><i class="cxScrew cxS3"></i><i class="cxScrew cxS4"></i>
    <div class="cxBkTitle">calcke<i>REV A</i></div>
-   <div class="cxBkBody"><div class="cxGripL"></div><div class="cxGripR"></div><div class="cxEyelet"></div><div class="cxMagnet"></div></div>
-      <div class="cxBkPort"><div class="cxUsb"></div><span>USB-C</span></div>
+   <div class="cxBatt"><div class="cxGrip"></div><span>BAT &middot; 2 &times; AAA</span><em>&#9660; SLIDE TO OPEN</em></div>
+   <div class="cxBkInfo">MENTAL MATHS TRAINER<br>400 &times; 240 MEMORY LCD</div>
+   <div class="cxBkPort"><div class="cxUsb"></div><span>USB-C</span></div>
    <div class="cxBkHint">TAP TO TURN OVER</div>
   </div>
 
@@ -1183,14 +1277,7 @@
     historyModeLabel: document.getElementById("historyModeLabel"),
     timeChartHolder: document.getElementById("timeChartHolder"),
     breakdownHolder: document.getElementById("breakdownHolder"),
-    historyBody: document.getElementById("historyBody"),
-    voiceToggle: document.getElementById("voiceToggle"),
-    paramsVoice: document.getElementById("paramsVoice"),
-    voiceRate: document.getElementById("voiceRate"),
-    voiceRateValue: document.getElementById("voiceRateValue"),
-    voiceRow: document.getElementById("voiceRow"),
-    micBtn: document.getElementById("micBtn"),
-    heardText: document.getElementById("heardText")
+    historyBody: document.getElementById("historyBody")
   };
 
   var state = {
@@ -1198,6 +1285,7 @@
     fastMode: loadFast(),
     sqrtSigFigs: 10,
     cubeDigits: 5,
+    rutDeg: 3,
     mulDigitsA: 3,
     mulDigitsB: 2,
     memoryDigits: 6,
@@ -1211,11 +1299,322 @@
     sessionStartedAt: null,
     sessionElapsedMs: 0,
     sessionRunStart: null,
-    stopwatchIntervalId: null
+    stopwatchIntervalId: null,
+    goalId: null,
+    activeGoalId: null,
+    grace: null,
+    liveTimer: null
   };
 
   var log = loadLog();
   var sessions = loadSessions();
+
+  // ===== TRAINING GOALS (long-term records) =====
+  var GOALS_KEY = "mmt_goals_v1";
+  var GOAL_ACTIVE_KEY = "mmt_goal_active_v1";
+  var LIVE_KEY = "mmt_live_v1";
+  var gel = {
+    text: document.getElementById("goalText"),
+    bar: document.getElementById("goalBar"),
+    fill: document.getElementById("goalBarFill"),
+    open: document.getElementById("goalOpenBtn"),
+    overlay: document.getElementById("goalOverlay"),
+    close: document.getElementById("goalCloseBtn"),
+    newMode: document.getElementById("goalNewMode"),
+    hours: document.getElementById("goalHours"),
+    name: document.getElementById("goalName"),
+    create: document.getElementById("goalCreateBtn"),
+    list: document.getElementById("goalList"),
+    exp: document.getElementById("goalExportBtn")
+  };
+  var goals = loadGoals();
+  try{ state.activeGoalId = window.localStorage.getItem(GOAL_ACTIVE_KEY) || null; }catch(e){}
+  if(state.activeGoalId && !goals.some(function(g){ return g.id === state.activeGoalId; })) state.activeGoalId = null;
+
+  function loadGoals(){
+    try{ var raw = window.localStorage.getItem(GOALS_KEY); var v = raw ? JSON.parse(raw) : []; if(!Array.isArray(v)) return [];
+      v.forEach(function(g){
+        if(g && g.cfg && g.cfg.mode === "cuberoot") g.cfg.mode = "ruth";
+        if(g && g.cfg && g.cfg.mode === "ruth"){ if(!g.cfg.rutDeg) g.cfg.rutDeg = 3; g.modeKey = cfgKey(g.cfg); g.label = cfgLabel(g.cfg); }
+      });
+      return v; }catch(e){ return []; }
+  }
+  function saveGoals(){ try{ window.localStorage.setItem(GOALS_KEY, JSON.stringify(goals)); }catch(e){} }
+  function saveActiveGoal(){
+    try{
+      if(state.activeGoalId) window.localStorage.setItem(GOAL_ACTIVE_KEY, state.activeGoalId);
+      else window.localStorage.removeItem(GOAL_ACTIVE_KEY);
+    }catch(e){}
+  }
+  function findGoal(id){
+    for(var i = 0; i < goals.length; i++){ if(goals[i].id === id) return goals[i]; }
+    return null;
+  }
+  function activeGoal(){ return state.activeGoalId ? findGoal(state.activeGoalId) : null; }
+
+  function cfgNow(){
+    return { mode: state.mode, sqrtSigFigs: state.sqrtSigFigs, cubeDigits: state.cubeDigits, rutDeg: state.rutDeg, mulDigitsA: state.mulDigitsA, mulDigitsB: state.mulDigitsB, memoryDigits: state.memoryDigits, memoryTimeSec: state.memoryTimeSec };
+  }
+  function cfgKey(c){
+    if(c.mode === "sqrt") return "sqrt-" + c.sqrtSigFigs;
+    if(c.mode === "ruth") return "ruth-" + (c.rutDeg || 3) + "-" + c.cubeDigits;
+    if(c.mode === "multiply") return "multiply-" + c.mulDigitsA + "x" + c.mulDigitsB;
+    if(c.mode === "memory") return "memory-" + c.memoryDigits + "-" + c.memoryTimeSec;
+    return c.mode;
+  }
+  function modeName(m){
+    return m === "sqrt" ? "Square root" : m === "dayofweek" ? "Day of week" : m === "ruth" ? "Ruth" : m === "multiply" ? "Multiplication" : m === "memory" ? "Memory span" : m;
+  }
+  function cfgLabel(c){
+    if(c.mode === "sqrt") return "Square root (4-digit, " + c.sqrtSigFigs + " s.f.)";
+    if(c.mode === "dayofweek") return "Day of week";
+    if(c.mode === "ruth") return "Ruth (" + ordinal(c.rutDeg || 3) + " root, " + c.cubeDigits + "-digit)";
+    if(c.mode === "multiply") return "Multiplication (" + c.mulDigitsA + "\u00d7" + c.mulDigitsB + " digits)";
+    if(c.mode === "memory") return "Memory span (" + c.memoryDigits + " digits, " + c.memoryTimeSec.toFixed(1) + "s)";
+    return c.mode;
+  }
+
+  function fmtInt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmtHours(ms){
+    var h = ms / 3600000;
+    if(h < 10) return h.toFixed(2);
+    if(h < 1000) return h.toFixed(1);
+    return fmtInt(h);
+  }
+  function goalPct(ms, g){
+    var p = ms / (g.targetHours * 3600000) * 100;
+    return Math.max(0, Math.min(100, p));
+  }
+  // accuracy shown with up to 2 decimals (trailing zeros dropped): 66.666 -> 66.67%, 80 -> 80%
+  function ordinal(n){ var v = n % 100; if(v >= 11 && v <= 13) return n + "th"; var d = n % 10; return n + (d === 1 ? "st" : d === 2 ? "nd" : d === 3 ? "rd" : "th"); }
+  // long numbers get a break opportunity after each comma so they wrap
+  function groupDigits(str){ return commaFormat(str).replace(/,/g, ",\u200b"); }
+  function fmtAcc(v){ return (Math.round(v * 100) / 100) + "%"; }
+  // largest font size (from base down) at which t fits maxW, as a canvas font string
+  function pctFontFor(ctx, t, base, maxW, weight, mono){
+    var sz = base;
+    ctx.font = weight + " " + sz + "px " + mono;
+    while(sz > 14 && ctx.measureText(t).width > maxW){ sz--; ctx.font = weight + " " + sz + "px " + mono; }
+    return weight + " " + sz + "px " + mono;
+  }
+  function pctText(p){ return p < 0.1 ? p.toFixed(3) + "%" : (p < 10 ? p.toFixed(2) + "%" : p.toFixed(1) + "%"); }
+
+  function updateGoalStrip(){
+    var g = activeGoal();
+    var t;
+    if(!g){
+      t = "No active goal";
+      if(gel.bar && !gel.bar.hidden) gel.bar.hidden = true;
+    } else {
+      var live = (state.started && state.goalId === g.id) ? currentSessionElapsedMs() : 0;
+      var ms = g.totalMs + live;
+      t = "\uD83C\uDFAF " + g.name + " \u00b7 " + fmtHours(ms) + " / " + fmtInt(g.targetHours) + " h";
+      gel.bar.hidden = false;
+      gel.fill.style.width = goalPct(ms, g) + "%";
+    }
+    if(gel.text.textContent !== t) gel.text.textContent = t;
+  }
+
+  function goalSettingsChanged(){
+    if(state.activeGoalId && !state.started){
+      state.activeGoalId = null;
+      saveActiveGoal();
+      updateGoalStrip();
+    }
+  }
+
+  function lockControls(on){
+    els.tabs.forEach(function(t){ t.disabled = on; });
+  }
+
+  function addGoalTotals(summary, correct){
+    if(!summary.goalId) return;
+    var g = findGoal(summary.goalId);
+    if(!g) return;
+    g.totalMs += summary.durationMs;
+    g.attempts += summary.total;
+    g.correct += correct;
+    g.sessions += 1;
+    g.lastAt = summary.endedAt;
+    saveGoals();
+  }
+
+  // crash/close safety: the running session is checkpointed every 5s and recovered on next launch
+  function saveLive(){
+    if(!state.started) return;
+    try{
+      window.localStorage.setItem(LIVE_KEY, JSON.stringify({
+        sessionId: state.sessionId, startedAt: state.sessionStartedAt, goalId: state.goalId,
+        elapsedMs: currentSessionElapsedMs(), savedAt: new Date().toISOString()
+      }));
+    }catch(e){}
+  }
+  function clearLive(){ try{ window.localStorage.removeItem(LIVE_KEY); }catch(e){} }
+  function recoverLiveSession(){
+    var raw = null;
+    try{ raw = window.localStorage.getItem(LIVE_KEY); }catch(e){}
+    if(!raw) return;
+    clearLive();
+    var live = null;
+    try{ live = JSON.parse(raw); }catch(e){}
+    if(!live || !live.sessionId) return;
+    if(sessions.some(function(s){ return s.id === live.sessionId; })) return;
+    var built = buildSessionSummary(live.sessionId, live.startedAt, live.elapsedMs || 0, live.savedAt || new Date().toISOString(), live.goalId);
+    if(!built) return;
+    built.summary.recovered = true;
+    sessions.push(built.summary);
+    saveSessions();
+    addGoalTotals(built.summary, built.correct);
+  }
+
+  function applyGoalConfig(g){
+    var c = g.cfg;
+    state.mode = c.mode;
+    state.sqrtSigFigs = c.sqrtSigFigs; els.sqrtSigSlider.value = c.sqrtSigFigs; els.sqrtSigValue.textContent = String(c.sqrtSigFigs);
+    state.cubeDigits = c.cubeDigits; els.digitSlider.value = c.cubeDigits; els.digitValue.textContent = String(c.cubeDigits);
+    state.rutDeg = c.rutDeg || 3; document.getElementById("rutDeg").value = state.rutDeg; document.getElementById("rutDegValue").textContent = String(state.rutDeg);
+    state.mulDigitsA = c.mulDigitsA; els.mulDigitsASlider.value = c.mulDigitsA; els.mulDigitsAValue.textContent = String(c.mulDigitsA);
+    state.mulDigitsB = c.mulDigitsB; els.mulDigitsBSlider.value = c.mulDigitsB; els.mulDigitsBValue.textContent = String(c.mulDigitsB);
+    state.memoryDigits = c.memoryDigits; els.memDigitsSlider.value = c.memoryDigits; els.memDigitsValue.textContent = String(c.memoryDigits);
+    state.memoryTimeSec = c.memoryTimeSec; els.memTimeSlider.value = c.memoryTimeSec; els.memTimeValue.textContent = c.memoryTimeSec.toFixed(1) + "s";
+    hideVirtualKeyboard();
+    renderModeUI();
+    renderStats();
+    resetStage();
+  }
+
+  function beginGoal(id){
+    var g = findGoal(id);
+    if(!g) return;
+    if(state.started) stopSession();
+    state.activeGoalId = id;
+    saveActiveGoal();
+    applyGoalConfig(g);
+    closeGoalPanel();
+    updateGoalStrip();
+    startSession();
+  }
+
+  function createGoal(){
+    var hrs = parseFloat(gel.hours.value);
+    if(!(hrs > 0)){ gel.hours.focus(); return; }
+    var c = cfgNow();
+    var g = {
+      id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      name: (gel.name.value || "").trim() || modeName(c.mode),
+      cfg: c, modeKey: cfgKey(c), label: cfgLabel(c),
+      targetHours: hrs, createdAt: new Date().toISOString(),
+      totalMs: 0, attempts: 0, correct: 0, sessions: 0, lastAt: null
+    };
+    goals.push(g);
+    saveGoals();
+    gel.name.value = "";
+    beginGoal(g.id);
+  }
+
+  function renderGoalPanel(){
+    gel.newMode.textContent = modeName(state.mode);
+    if(!goals.length){ gel.list.innerHTML = '<div class="goal-note">No goals yet. Pick a mode on the trainer, then create one above.</div>'; return; }
+    gel.list.innerHTML = goals.map(function(g){
+      var live = (state.started && state.goalId === g.id) ? currentSessionElapsedMs() : 0;
+      var ms = g.totalMs + live;
+      var p = goalPct(ms, g);
+      var left = Math.max(0, g.targetHours - ms / 3600000);
+      var acc = g.attempts ? (g.correct / g.attempts * 100).toFixed(1) + "%" : "\u2014";
+      var isRun = state.started && state.goalId === g.id;
+      return '<div class="goal-item' + (g.id === state.activeGoalId ? " active" : "") + '">' +
+        '<h5>' + escapeHtml(g.name) + '</h5>' +
+        '<div class="gl">' + escapeHtml(modeName(g.cfg.mode)) + ' \u00b7 last used: ' + escapeHtml(cfgLabel(g.cfg)) + '</div>' +
+        '<div class="gp">' + fmtHours(ms) + ' / ' + fmtInt(g.targetHours) + ' h \u00b7 ' + pctText(p) + '</div>' +
+        '<div class="goal-bar"><div class="goal-bar-fill" style="width:' + p + '%"></div></div>' +
+        '<div class="gs">' + fmtInt(g.attempts) + ' attempts \u00b7 ' + acc + ' accuracy \u00b7 ' + g.sessions + ' sessions \u00b7 ' + fmtHours(left * 3600000) + ' h to go</div>' +
+        '<div class="goal-acts">' +
+          (isRun ? '<button type="button" class="go" data-act="stop">Stop session</button>' : '<button type="button" class="go" data-act="begin" data-id="' + g.id + '">' + (g.sessions ? "Resume" : "Begin") + '</button>') +
+          '<button type="button" class="del" data-act="del" data-id="' + g.id + '">Delete</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  function openGoalPanel(){ renderGoalPanel(); gel.overlay.hidden = false; }
+  function closeGoalPanel(){ gel.overlay.hidden = true; }
+
+  function exportGoalCsv(){
+    var rows = [["goal", "session_start", "session_end", "duration_minutes", "attempts", "accuracy_percent", "avg_time_s", "recovered"]];
+    sessions.forEach(function(sm){
+      if(!sm.goalId) return;
+      var g = findGoal(sm.goalId);
+      rows.push([g ? g.name : sm.goalId, sm.startedAt, sm.endedAt, (sm.durationMs / 60000).toFixed(2), sm.total, sm.accuracy.toFixed(2), sm.avgTime.toFixed(3), sm.recovered ? "yes" : ""]);
+    });
+    var csv = rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    var blob = new Blob([csv], { type: "text/csv" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "calcke-goal-sessions-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  gel.open.addEventListener("click", openGoalPanel);
+  gel.close.addEventListener("click", closeGoalPanel);
+  gel.overlay.addEventListener("click", function(e){ if(e.target === gel.overlay) closeGoalPanel(); });
+  gel.create.addEventListener("click", createGoal);
+  gel.exp.addEventListener("click", exportGoalCsv);
+  gel.list.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]");
+    if(!b) return;
+    var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
+    if(act === "begin") beginGoal(id);
+    else if(act === "stop"){ stopSession(); closeGoalPanel(); }
+    else if(act === "del"){
+      var g = findGoal(id);
+      if(g && window.confirm('Delete goal "' + g.name + '" and its progress totals? Past sessions stay in History.')){
+        if(state.started && state.goalId === id) stopSession();
+        goals = goals.filter(function(x){ return x.id !== id; });
+        if(state.activeGoalId === id){ state.activeGoalId = null; saveActiveGoal(); }
+        saveGoals(); renderGoalPanel(); updateGoalStrip();
+      }
+    }
+  });
+  recoverLiveSession();
+
+  // ===== GOALS DOCK (bottom, collapsed) + hours per mode =====
+  var MODE_ORDER = ["sqrt", "dayofweek", "ruth", "memory", "multiply"];
+  var dockEl = document.getElementById("goalDock");
+  var dockBtn = document.getElementById("goalDockToggle");
+  var dockBody = document.getElementById("goalDockBody");
+  // time per base mode (sqrt, dayofweek, ...), split the same way as the time-trained panel
+  function timeByBaseMode(){
+    var out = {};
+    sessions.forEach(function(sm){
+      var d = sm.durationMs || 0, parts = {}, tot = 0;
+      log.filter(function(e){ return e.sessionId === sm.id; }).forEach(function(e){
+        var k = String(e.modeKey || "").split("-")[0];
+        parts[k] = (parts[k] || 0) + e.timeTaken; tot += e.timeTaken;
+      });
+      var names = Object.keys(parts);
+      if(!names.length || tot <= 0){ out.other = (out.other || 0) + d; return; }
+      names.forEach(function(k){ out[k] = (out[k] || 0) + d * parts[k] / tot; });
+    });
+    return out;
+  }
+  function renderModeHours(){
+    var t = timeByBaseMode(), html = "", total = 0;
+    MODE_ORDER.concat(["other"]).forEach(function(k){
+      var ms = t[k] || 0;
+      if(k === "other" && ms <= 0) return;
+      total += ms;
+      var name = k === "other" ? "Other" : modeName(k);
+      html += '<div class="mh-row"><span>' + escapeHtml(name) + '</span><b>' + fmtHours(ms) + ' h</b></div>';
+    });
+    document.getElementById("modeHoursList").innerHTML = html || '<div class="goal-note">No time logged yet.</div>';
+    document.getElementById("modeHoursTotal").innerHTML = html ? '<span>Total</span><span>' + fmtHours(total) + ' h</span>' : "";
+  }
+  function setDock(open){
+    dockBody.hidden = !open;
+    dockEl.classList.toggle("open", open);
+    dockBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) renderModeHours();
+  }
+  dockBtn.addEventListener("click", function(){ setDock(dockBody.hidden); });
+  setDock(false);
 
   // ===== VIRTUAL KEYBOARD & CARD UTILITIES =====
   function isMobile(){
@@ -1296,6 +1695,7 @@
   }
 
   function openReport(){
+    if(state.started){ alert("Stop the session to see your report."); return; }
     var live = state.sessionId ? log.filter(function(e){ return e.sessionId === state.sessionId; }) : [];
     if(live.length){
       var sm = summarizeEntries(live, currentSessionElapsedMs());
@@ -1356,7 +1756,14 @@
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if(!raw) return [];
       var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if(!Array.isArray(parsed)) return [];
+      parsed.forEach(function(e){
+        if(e && typeof e.modeKey === "string" && e.modeKey.indexOf("cuberoot-") === 0){
+          e.modeKey = "ruth-3-" + e.modeKey.slice(9);
+          if(typeof e.modeLabel === "string") e.modeLabel = e.modeLabel.replace(/^Cube root \((\d+)-digit root\)$/, "Ruth (3rd root, $1-digit)");
+        }
+      });
+      return parsed;
     }catch(e){
       return [];
     }
@@ -1404,7 +1811,7 @@
   function modeLabel(mode){
     if(mode === "sqrt") return "Square root (4-digit, " + state.sqrtSigFigs + " s.f.)";
     if(mode === "dayofweek") return "Day of week";
-    if(mode === "cuberoot") return "Cube root (" + state.cubeDigits + "-digit root)";
+    if(mode === "ruth") return "Ruth (" + ordinal(state.rutDeg) + " root, " + state.cubeDigits + "-digit)";
     if(mode === "multiply") return "Multiplication (" + state.mulDigitsA + "\u00d7" + state.mulDigitsB + " digits)";
     if(mode === "memory") return "Memory span (" + state.memoryDigits + " digits, " + state.memoryTimeSec.toFixed(1) + "s)";
     return mode;
@@ -1412,7 +1819,7 @@
 
   function currentModeKey(){
     if(state.mode === "sqrt") return "sqrt-" + state.sqrtSigFigs;
-    if(state.mode === "cuberoot") return "cuberoot-" + state.cubeDigits;
+    if(state.mode === "ruth") return "ruth-" + state.rutDeg + "-" + state.cubeDigits;
     if(state.mode === "multiply") return "multiply-" + state.mulDigitsA + "x" + state.mulDigitsB;
     if(state.mode === "memory") return "memory-" + state.memoryDigits + "-" + state.memoryTimeSec;
     return state.mode;
@@ -1450,17 +1857,17 @@
         target: correctWeekday
       };
     }
-    if(state.mode === "cuberoot"){
-      var digits = state.cubeDigits;
+    if(state.mode === "ruth"){
+      var digits = state.cubeDigits, deg = state.rutDeg;
       var minR = digits === 1 ? 1 : Math.pow(10, digits - 1);
       var maxR = Math.pow(10, digits) - 1;
       var r = randInt(minR, maxR);
       var rBig = BigInt(r);
-      var cBig = rBig * rBig * rBig;
+      var pBig = rBig ** BigInt(deg);
       return {
-        mode: "cuberoot",
-        modeKey: "cuberoot-" + digits,
-        displayText: commaFormat(cBig.toString()),
+        mode: "ruth",
+        modeKey: "ruth-" + deg + "-" + digits,
+        displayText: groupDigits(pBig.toString()),
         fastTarget: String(r),
         target: String(r),
         rootBig: rBig
@@ -1524,7 +1931,7 @@
     } else if(problem.mode === "dayofweek"){
       var norm = function(s){ return String(s || "").trim().toLowerCase(); };
       status = (norm(raw) === norm(problem.target)) ? "Correct" : "Incorrect";
-    } else if(problem.mode === "cuberoot"){
+    } else if(problem.mode === "ruth"){
       var cleaned = String(raw || "").replace(/[,\s]/g, "");
       var ok = false;
       if(cleaned.length > 0 && /^-?\d+$/.test(cleaned)){
@@ -1553,6 +1960,16 @@
   // ---------- rendering ----------
   function renderProblem(){
     els.problemDisplay.textContent = state.problem.displayText;
+    if(state.problem.mode === "ruth") fitRuthText(state.problem.displayText);
+    else els.problemDisplay.style.fontSize = "";
+  }
+  function fitRuthText(text){
+    var W = Math.min(els.problemDisplay.clientWidth || 320, 680), len = text.length, size = 52;
+    for(; size > 11; size--){
+      var cpl = Math.max(1, Math.floor(W / (0.62 * size)));
+      if(Math.ceil(len / cpl) * size * 1.2 <= 300) break;
+    }
+    els.problemDisplay.style.fontSize = size + "px";
   }
 
   function renderModeUI(){
@@ -1560,11 +1977,12 @@
       t.classList.toggle("active", t.getAttribute("data-mode") === state.mode);
     });
     els.paramsSqrt.hidden = state.mode !== "sqrt";
-    els.paramsCube.hidden = state.mode !== "cuberoot";
+    els.paramsCube.hidden = state.mode !== "ruth";
     els.paramsMul.hidden = state.mode !== "multiply";
     els.paramsMemory.hidden = state.mode !== "memory";
     els.weekdayButtons.hidden = state.mode !== "dayofweek";
     els.memProgress.classList.remove("active");
+    els.problemDisplay.style.fontSize = "";
 
     if(state.mode === "sqrt"){
       els.answerInput.inputMode = isMobile() ? "none" : "decimal";
@@ -1572,7 +1990,7 @@
     } else if(state.mode === "dayofweek"){
       els.answerInput.inputMode = isMobile() ? "none" : "text";
       els.answerInput.placeholder = isMobile() ? "Tap a day below" : "Type weekday, or press 1–7";
-    } else if(state.mode === "cuberoot"){
+    } else if(state.mode === "ruth"){
       els.answerInput.inputMode = isMobile() ? "none" : "numeric";
       els.answerInput.placeholder = "Enter the root";
     } else if(state.mode === "multiply"){
@@ -1642,6 +2060,15 @@
   function renderStats(){
     var key = currentModeKey();
     var entries = log.filter(function(e){ return e.modeKey === key; });
+    // while a session runs: show only this session's attempt count. accuracy / avg / best stay hidden until it ends
+    var live = !!state.started;
+    var statsBar = document.getElementById("statsBar");
+    if(statsBar) statsBar.classList.toggle("live", live);
+    if(live){
+      var sid = state.sessionId;
+      els.statAttempts.textContent = String(log.filter(function(e){ return e.sessionId === sid; }).length);
+      return;
+    }
     var total = entries.length;
     var correctEntries = entries.filter(function(e){ return e.status === "Correct"; });
     var accuracy = total ? (correctEntries.length / total * 100) : 0;
@@ -1845,7 +2272,13 @@
     }
     var dateStr = end.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
     if(summary.startedAt){
-      var startTime = new Date(summary.startedAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      var sd = new Date(summary.startedAt), startTime = sd.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      // a session that runs past midnight (or over several days) shows both dates instead of just the end date
+      if(sd.toDateString() !== end.toDateString()){
+        var sameYear = sd.getFullYear() === end.getFullYear();
+        var sDate = sd.toLocaleDateString(undefined, sameYear ? { weekday: "short", month: "short", day: "numeric" } : { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        dateStr = sDate + " \u2013 " + dateStr;
+      }
       return dateStr + " \u00b7 " + startTime + " \u2013 " + endTime;
     }
     return dateStr + " \u00b7 " + endTime;
@@ -1860,9 +2293,9 @@
     renderReportCard(summary, prev, entries, false);
   }
 
-  function finalizeSession(){
-    var entries = log.filter(function(e){ return e.sessionId === state.sessionId; });
-    if(!entries.length) return;
+  function buildSessionSummary(sessionId, startedAt, durationMs, endedAt, goalId){
+    var entries = log.filter(function(e){ return e.sessionId === sessionId; });
+    if(!entries.length) return null;
 
     var total = entries.length;
     var correctEntries = entries.filter(function(e){ return e.status === "Correct"; });
@@ -1876,22 +2309,35 @@
     var modesUsed = [];
     entries.forEach(function(e){ if(modesUsed.indexOf(e.modeLabel) === -1) modesUsed.push(e.modeLabel); });
 
-    var summary = {
-      id: state.sessionId,
-      startedAt: state.sessionStartedAt,
-      endedAt: new Date().toISOString(),
-      total: total,
-      accuracy: accuracy,
-      avgTime: avgTime,
-      bestTime: bestTime,
-      bestStreak: bestStreak,
-      durationMs: state.sessionElapsedMs,
-      modes: modesUsed
+    return {
+      entries: entries,
+      correct: correctEntries.length,
+      summary: {
+        id: sessionId,
+        startedAt: startedAt,
+        endedAt: endedAt,
+        total: total,
+        accuracy: accuracy,
+        avgTime: avgTime,
+        bestTime: bestTime,
+        bestStreak: bestStreak,
+        durationMs: durationMs,
+        modes: modesUsed,
+        goalId: goalId || null
+      }
     };
+  }
+
+  function finalizeSession(){
+    var built = buildSessionSummary(state.sessionId, state.sessionStartedAt, state.sessionElapsedMs, new Date().toISOString(), state.goalId);
+    clearLive();
+    if(!built) return;
+    var summary = built.summary, entries = built.entries;
 
     var prev = sessions.length ? sessions[sessions.length - 1] : null;
     sessions.push(summary);
     saveSessions();
+    addGoalTotals(summary, built.correct);
 
     renderReportCard(summary, prev, entries, true);
     if(!els.historySection.hidden) renderSessionsTrend();
@@ -1963,7 +2409,7 @@
   function weakBucket(e){
     var t = String(e.target || "").replace(/,/g, "");
     if(e.modeKey.indexOf("sqrt") === 0){ var n = parseInt(t, 10); return isNaN(n) ? null : "Numbers " + (Math.floor(n / 1000) * 1000).toLocaleString("en-US") + "s"; }
-    if(e.modeKey.indexOf("cuberoot") === 0){ var c = Math.round(Math.cbrt(Number(t))); return isNaN(c) ? null : "Roots in the " + Math.floor(c / 10) * 10 + "s"; }
+    if(e.modeKey.indexOf("ruth") === 0){ var c = Math.round(Number(String(e.correctAnswer || "").replace(/,/g, ""))); return isNaN(c) ? null : "Roots in the " + Math.floor(c / 10) * 10 + "s"; }
     if(e.modeKey.indexOf("multiply") === 0){ var parts = String(e.target || "").split("\u00d7"); var second = (parts[1] || "").replace(/[,\s]/g, ""); return second ? "Multiplier starting with " + second.charAt(0) : null; }
     if(e.modeKey === "dayofweek"){ var m = t.split(" ")[0]; return m ? "Month: " + m : null; }
     return null;
@@ -2016,7 +2462,7 @@
     var targetOffset = RING_C * (1 - Math.max(0, Math.min(100, summary.accuracy)) / 100);
     requestAnimationFrame(function(){
       els.ringProgress.style.strokeDashoffset = String(targetOffset);
-      els.ringValue.textContent = Math.round(summary.accuracy) + "%";
+      els.ringValue.textContent = fmtAcc(summary.accuracy);
     });
 
     var okT = (entries || []).filter(function(e){ return e.status === "Correct"; }).map(function(e){ return e.timeTaken; });
@@ -2042,7 +2488,7 @@
     if(prev){
       var accDelta = summary.accuracy - prev.accuracy;
       var timeDelta = summary.avgTime - prev.avgTime;
-      var accText = (accDelta >= 0 ? "+" : "") + accDelta.toFixed(1) + "pt accuracy";
+      var accText = (accDelta >= 0 ? "+" : "") + (Math.round(accDelta * 100) / 100) + "pt accuracy";
       var timeText = (timeDelta <= 0 ? "\u2212" : "+") + Math.abs(timeDelta).toFixed(2) + "s avg time";
       var accClassName = accDelta >= 0 ? "up" : "down";
       var timeClassName = timeDelta <= 0 ? "up" : "down";
@@ -2069,16 +2515,534 @@
     ctx.closePath();
   }
 
-  function downloadReportPNG(){
+  // ================= CARD STYLES (export) =================
+  var CARD_STYLE_KEY = "mmt_card_style_v1";
+
+  function fmtDur(ms){
+    var s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+    if(h > 0) return h + "h " + pad2(m) + "m";
+    if(m > 0) return m + "m " + pad2(s % 60) + "s";
+    return s + "s";
+  }
+  function fmtAxis(min){
+    if(min < 10 && Math.abs(min - Math.round(min)) > 0.05) return min.toFixed(1) + "m";
+    if(min < 60) return Math.round(min) + "m";
+    var h = Math.floor(min / 60), m = Math.round(min % 60);
+    if(m === 60){ h++; m = 0; }
+    return m ? h + "h" + pad2(m) : h + "h";
+  }
+
+  // Everything a card needs, computed once. Time axis = active time (matches the Duration shown).
+  function cardData(sm, entries){
+    var ok = entries.filter(function(e){ return e.status === "Correct"; });
+    var D = { sm: sm, entries: entries, n: entries.length, okN: ok.length, okT: ok.map(function(e){ return e.timeTaken; }),
+              acc: sm.accuracy, best: sm.bestTime, streak: sm.bestStreak, durMs: sm.durationMs, weekly: !!sm.weekly };
+    D.wrong = D.n - D.okN;
+    D.avg = D.n ? entries.reduce(function(a, e){ return a + e.timeTaken; }, 0) / D.n : null;
+    D.med = medianOf(D.okT);
+    var srt = D.okT.slice().sort(function(a, b){ return a - b; });
+    D.p90 = srt.length ? srt[Math.min(srt.length - 1, Math.floor(srt.length * 0.9))] : null;
+    D.cpm = D.durMs > 0 ? D.okN / (D.durMs / 60000) : null;
+    var sumT = entries.reduce(function(a, e){ return a + e.timeTaken; }, 0);
+    var k = (sumT > 0 && D.durMs > 0) ? (D.durMs / 1000) / sumT : 1, cum = 0;
+    D.cum = entries.map(function(e){ cum += e.timeTaken * k; return cum; });
+    D.totalSec = Math.max(1, cum);
+
+    // best streak position (for the mosaic highlight)
+    var run = 0, bestRun = 0, bestEnd = -1;
+    entries.forEach(function(e, i){
+      if(e.status === "Correct"){ run++; if(run > bestRun){ bestRun = run; bestEnd = i; } } else run = 0;
+    });
+    D.streakFrom = bestRun ? bestEnd - bestRun + 1 : -1; D.streakTo = bestEnd;
+
+    if(D.weekly){
+      var days = [], idx = {};
+      entries.forEach(function(e){
+        var key = new Date(e.timestamp).toDateString();
+        if(idx[key] === undefined){ idx[key] = days.length; days.push({ label: new Date(e.timestamp).toLocaleDateString(undefined, { weekday: "short" }), ok: 0, n: 0, t: 0 }); }
+        var d = days[idx[key]]; d.n++; d.t += e.timeTaken; if(e.status === "Correct") d.ok++;
+      });
+      D.tfine = days.map(function(d, i){ return { x: days.length > 1 ? i / (days.length - 1) : 0.5, v: d.n ? d.t / d.n : 0 }; });
+      D.tTitle = "AVG TIME PER QUESTION, BY DAY";
+      D.blocks = days.map(function(d){ return { label: d.label, v: d.ok }; });
+      D.blockTitle = "Correct answers per day";
+      D.fine = D.blocks.map(function(b, i){ return { x: D.blocks.length > 1 ? i / (D.blocks.length - 1) : 0.5, v: b.v, label: b.label }; });
+      D.xticks = D.fine.map(function(p){ return { x: p.x, t: p.label }; });
+      D.peakText = function(p){ return "Best day: " + p.label + " \u00b7 " + Math.round(p.v); };
+      D.yTitle = "CORRECT ANSWERS PER DAY";
+      D.insight = "";
+    } else {
+      var totMin = D.totalSec / 60, steps = [1, 2, 5, 10, 15, 20, 30, 60, 120, 240], step = steps[steps.length - 1];
+      for(var i = 0; i < steps.length; i++){ if(totMin / steps[i] <= 8){ step = steps[i]; break; } }
+      var nb = Math.ceil(totMin / step);
+      if(nb < 3){ nb = 3; step = totMin / 3; }
+      var secStep = step * 60, blocks = [];
+      for(var b = 0; b < nb; b++) blocks.push({ ok: 0, startS: b * secStep, endS: Math.min(D.totalSec, (b + 1) * secStep) });
+      entries.forEach(function(e, j){
+        var bi = Math.max(0, Math.min(nb - 1, Math.floor((D.cum[j] - 1e-6) / secStep)));
+        if(e.status === "Correct") blocks[bi].ok++;
+      });
+      D.blocks = blocks.map(function(bl){
+        var mins = Math.max(0.5, (bl.endS - bl.startS) / 60);
+        return { label: fmtAxis(bl.endS / 60), v: bl.ok / mins, partial: (bl.endS - bl.startS) < secStep * 0.5 };
+      });
+      D.stepLabel = "every " + (step >= 1 && step === Math.round(step) ? step : Math.round(step)) + " min";
+      D.blockTitle = "Correct answers per minute";
+
+      var P = 40, w = Math.min(D.totalSec, Math.max(D.totalSec * 0.12, 120));
+      D.fine = [];
+      for(var p = 0; p < P; p++){
+        var x = p / (P - 1) * D.totalSec, lo = x - w / 2, hi = x + w / 2;
+        if(lo < 0){ hi = Math.min(D.totalSec, hi - lo); lo = 0; }
+        if(hi > D.totalSec){ lo = Math.max(0, lo - (hi - D.totalSec)); hi = D.totalSec; }
+        var cnt = 0;
+        for(var q = 0; q < entries.length; q++){ if(D.cum[q] > lo && D.cum[q] <= hi && entries[q].status === "Correct") cnt++; }
+        D.fine.push({ x: p / (P - 1), v: hi > lo ? cnt / ((hi - lo) / 60) : 0, sec: x });
+      }
+      var ts = [5, 10, 15, 30, 60, 120, 240], ts0 = ts[ts.length - 1];
+      for(var t = 0; t < ts.length; t++){ if(totMin / ts[t] <= 5){ ts0 = ts[t]; break; } }
+      D.xticks = [];
+      for(var m = 0; m <= totMin + 0.01; m += ts0) D.xticks.push({ x: m * 60 / D.totalSec, t: m === 0 ? "0" : fmtAxis(m) });
+      D.peakText = function(p){ return "Peak " + p.v.toFixed(1) + "/min \u00b7 " + fmtAxis(p.sec / 60); };
+      D.yTitle = "CORRECT ANSWERS PER MINUTE";
+
+      // rolling average time per question (all answers), on the same active-time axis
+      D.tTitle = "AVG TIME PER QUESTION";
+      D.tfine = [];
+      var lastV = sumT / Math.max(1, entries.length);
+      for(var p2 = 0; p2 < P; p2++){
+        var x2 = p2 / (P - 1) * D.totalSec, lo2 = x2 - w / 2, hi2 = x2 + w / 2;
+        if(lo2 < 0){ hi2 = Math.min(D.totalSec, hi2 - lo2); lo2 = 0; }
+        if(hi2 > D.totalSec){ lo2 = Math.max(0, lo2 - (hi2 - D.totalSec)); hi2 = D.totalSec; }
+        var sT = 0, cT = 0;
+        for(var q2 = 0; q2 < entries.length; q2++){ if(D.cum[q2] > lo2 && D.cum[q2] <= hi2){ sT += entries[q2].timeTaken; cT++; } }
+        if(cT) lastV = sT / cT;
+        D.tfine.push({ x: p2 / (P - 1), v: lastV });
+      }
+      D.tInsight = "";
+      if(entries.length >= 10){
+        var hf = Math.floor(entries.length / 2), sA = 0, sB = 0;
+        entries.forEach(function(e, j){ if(j < hf) sA += e.timeTaken; else sB += e.timeTaken; });
+        var mA = sA / hf, mB = sB / (entries.length - hf);
+        if(mA > 0){
+          var dt = (mA - mB) / mA;
+          if(Math.abs(dt) < 0.05) D.tInsight = "Steady pace from start to finish";
+          else if(dt > 0) D.tInsight = "\u25B2 Second half " + Math.round(dt * 100) + "% faster per question";
+          else D.tInsight = "\u25BC Second half " + Math.round(-dt * 100) + "% slower per question";
+          D.tInsightUp = dt >= -0.05;
+        }
+      }
+
+      // trend: first half vs second half of active time
+      var okA = 0, okB = 0;
+      entries.forEach(function(e, j){ if(e.status === "Correct"){ if(D.cum[j] <= D.totalSec / 2) okA++; else okB++; } });
+      D.insight = "";
+      if(D.n >= 10 && okA > 0){
+        var d = (okB - okA) / okA;
+        if(Math.abs(d) < 0.05) D.insight = "Steady pace from start to finish";
+        else if(d > 0) D.insight = "\u25B2 Second half " + Math.round(d * 100) + "% faster than the first";
+        else D.insight = "\u25BC Second half " + Math.round(-d * 100) + "% slower than the first";
+        D.insightUp = d >= -0.05;
+      }
+    }
+    var mx = 0; D.blocks.forEach(function(bl){ if(bl.v > mx) mx = bl.v; });
+    D.maxBlock = mx;
+    return D;
+  }
+
+  function niceCeil(x, arr){ for(var i = 0; i < arr.length; i++){ if(arr[i] >= x) return arr[i]; } return arr[arr.length - 1]; }
+
+
+  // every answer as one square (+ legend). returns the legend baseline y. shared by Mosaic and Pace curve.
+  function mosaicGrid(S, gy, maxH, minimal){
+    var c = S.ctx, D = S.D, W = S.W, PX = S.PX, cw = S.cw, F = S.FONT;
+    var n = D.n, cs = 4, cols, rows, gap = 1.6, MINS = 4;
+    for(var s = 24; s >= MINS; s--){
+      cols = Math.floor((cw + gap) / s); rows = Math.ceil(n / cols);
+      if(rows * s - gap <= maxH){ cs = s; break; }
+      cs = s;
+    }
+    cols = Math.floor((cw + gap) / cs);
+    var cap = cols * Math.floor((maxH + gap) / cs);
+    // more answers than squares: each square then stands for a run of k answers in a row
+    var k = n > cap ? Math.ceil(n / cap) : 1, cells = [];
+    for(var i0 = 0; i0 < n; i0 += k) cells.push(D.entries.slice(i0, i0 + k));
+    var shown = cells.length; rows = Math.ceil(shown / cols);
+    var gw = Math.min(cols, shown) * cs - gap, gx = PX + (cw - gw) / 2, med = D.med || 1;
+    cells.forEach(function(grp, ci){
+      var col = ci % cols, row = Math.floor(ci / cols), x = gx + col * cs, y = gy + row * cs, side = cs - gap;
+      var bad = 0, t = 0, mid = 0;
+      grp.forEach(function(e){ if(e.status !== "Correct") bad++; t += e.timeTaken; });
+      var wf = bad / grp.length;
+      if(k === 1){
+        var e = grp[0];
+        if(e.status === "Correct"){
+          var r = e.timeTaken / med, a = r <= 0.7 ? 1 : (r >= 2.5 ? 0.28 : 1 - (r - 0.7) / 1.8 * 0.72);
+          c.fillStyle = "rgba(0,230,118," + a.toFixed(2) + ")";
+        } else c.fillStyle = e.status === "Margin Error" ? "#ffd60a" : "#ff2d55";
+      } else {
+        // blend green -> red by the share of misses, fade by how slow the run was
+        var r2 = (t / grp.length) / med, a2 = r2 <= 0.7 ? 1 : (r2 >= 2.5 ? 0.28 : 1 - (r2 - 0.7) / 1.8 * 0.72);
+        var rr = Math.round(0 + 255 * wf), gg = Math.round(230 - 185 * wf), bb = Math.round(118 - 33 * wf);
+        c.fillStyle = "rgba(" + rr + "," + gg + "," + bb + "," + (wf > 0 ? Math.max(a2, 0.55) : a2).toFixed(2) + ")";
+      }
+      roundRectPath(c, x, y, side, side, Math.min(2.5, side / 4)); c.fill();
+      if(k === 1){
+        var i = ci;
+        if(i >= D.streakFrom && i <= D.streakTo && D.streak >= 3){
+          c.strokeStyle = "rgba(255,255,255,0.95)"; c.lineWidth = 0.9;
+          roundRectPath(c, x + 0.45, y + 0.45, side - 0.9, side - 0.9, Math.min(2.5, side / 4)); c.stroke();
+        }
+      }
+    });
+    var ly = gy + rows * cs + 16, lx = PX;
+    function leg(color, text, outline){
+      if(outline){ c.strokeStyle = color; c.lineWidth = 1; c.strokeRect(lx + 0.5, ly - 7.5, 8, 8); }
+      else { c.fillStyle = color; roundRectPath(c, lx, ly - 8, 8, 8, 2); c.fill(); }
+      if(minimal){ lx += 8 + 10; return; }
+      S.txt(text, lx + 12, ly, "600 8.5px " + F, "rgba(255,255,255,0.8)", "left");
+      lx += 12 + S.width(text, "600 8.5px " + F) + 12;
+    }
+    leg("rgba(0,230,118,1)", "fast"); leg("rgba(0,230,118,0.3)", "slow"); leg("#ff2d55", "wrong");
+    if(D.streak >= 3 && k === 1) leg("#fff", "best streak " + D.streak, true);
+    return ly;
+  }
+
+  function cardKit(ctx, W, H, DY, theme, D){
+    var FONT = "-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+    var MONO = "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace";
+    var SERIF = "Georgia, 'Times New Roman', serif";
+    var K = { ctx: ctx, W: W, H: H, DY: DY, theme: theme, D: D, PX: 24, cw: W - 48, FONT: FONT, MONO: MONO, SERIF: SERIF };
+    K.ls = function(v){ try{ ctx.letterSpacing = v; }catch(e){} };
+    K.txt = function(t, x, y, font, color, align, spacing){
+      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || "left";
+      K.ls((spacing || 0) + "px"); ctx.fillText(t, x, y); K.ls("0px");
+    };
+    K.width = function(t, font, spacing){ ctx.font = font; K.ls((spacing || 0) + "px"); var w = ctx.measureText(t).width; K.ls("0px"); return w; };
+    K.fit = function(t, maxW, font){
+      ctx.font = font; K.ls("0px");
+      if(ctx.measureText(t).width <= maxW) return t;
+      while(t.length > 1 && ctx.measureText(t + "\u2026").width > maxW) t = t.slice(0, -1);
+      return t + "\u2026";
+    };
+    // a line made of differently styled parts: [{t, font, color}]
+    K.seg = function(parts, x, y, align){
+      var total = 0;
+      parts.forEach(function(p){ p.w = K.width(p.t, p.font); total += p.w; });
+      var sx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+      parts.forEach(function(p){ K.txt(p.t, sx, y, p.font, p.color, "left"); sx += p.w; });
+      return total;
+    };
+    K.pctFont = function(t, base, maxW, weight){ return pctFontFor(ctx, t, base, maxW, weight, MONO); };
+    K.bgDark = function(glowY){
+      var cx = W / 2;
+      var bg = ctx.createRadialGradient(cx, -64, 0, cx, -64, 640);
+      bg.addColorStop(0, "#141414"); bg.addColorStop(0.55, "#050505"); bg.addColorStop(1, "#000");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      var gy = glowY - DY, glow = ctx.createRadialGradient(cx, gy, 10, cx, gy, 250);
+      glow.addColorStop(0, theme.glow); glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = 0.26; ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(255,255,255,0.09)"; ctx.lineWidth = 1; ctx.strokeRect(8.5, 8.5, W - 17, H - 17);
+    };
+    K.header = function(align, color){
+      var label = D.weekly ? "WEEKLY REPORT" : ((D.sm.modes || []).join("  \u00b7  ") || "SESSION").toUpperCase();
+      var x = align === "center" ? W / 2 : K.PX;
+      K.txt(K.fit(label, K.cw, "800 10px " + FONT), x, 108, "800 10px " + FONT, color, align, 1.2);
+      K.txt(K.fit(els.reportRange.textContent || "", K.cw, "500 11px " + FONT), x, 125, "500 11px " + FONT, "rgba(255,255,255,0.65)", align);
+    };
+    K.mosaicGrid = function(gy, maxH, minimal){ return mosaicGrid(K, gy, maxH, minimal); };
+    // tiny stroke icons so cards can say things without words
+    K.icon = function(name, x, y, r, color){
+      ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(1.3, r * 0.2); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath();
+      if(name === "check"){ ctx.moveTo(x - r * .6, y + r * .05); ctx.lineTo(x - r * .15, y + r * .5); ctx.lineTo(x + r * .65, y - r * .5); ctx.stroke(); }
+      else if(name === "clock"){ ctx.arc(x, y, r * .9, 0, 7); ctx.moveTo(x, y - r * .5); ctx.lineTo(x, y); ctx.lineTo(x + r * .38, y + r * .22); ctx.stroke(); }
+      else if(name === "stopwatch"){ ctx.arc(x, y + r * .15, r * .78, 0, 7); ctx.moveTo(x - r * .28, y - r * .85); ctx.lineTo(x + r * .28, y - r * .85); ctx.moveTo(x + r * .05, y + r * .15); ctx.lineTo(x + r * .32, y - r * .25); ctx.stroke(); }
+      else if(name === "bolt"){ ctx.moveTo(x + r * .2, y - r); ctx.lineTo(x - r * .55, y + r * .15); ctx.lineTo(x - r * .05, y + r * .15); ctx.lineTo(x - r * .2, y + r); ctx.lineTo(x + r * .55, y - r * .2); ctx.lineTo(x + r * .05, y - r * .2); ctx.closePath(); ctx.fill(); }
+      else if(name === "flame"){ ctx.moveTo(x, y - r); ctx.bezierCurveTo(x + r * .2, y - r * .5, x + r * .75, y - r * .1, x + r * .55, y + r * .45); ctx.bezierCurveTo(x + r * .4, y + r * .9, x - r * .4, y + r * .9, x - r * .55, y + r * .4); ctx.bezierCurveTo(x - r * .7, y - r * .1, x - r * .2, y - r * .3, x, y - r); ctx.stroke(); }
+      else if(name === "cross"){ ctx.moveTo(x - r * .55, y - r * .55); ctx.lineTo(x + r * .55, y + r * .55); ctx.moveTo(x + r * .55, y - r * .55); ctx.lineTo(x - r * .55, y + r * .55); ctx.stroke(); }
+      else if(name === "target"){ ctx.arc(x, y, r * .85, 0, 7); ctx.moveTo(x + r * .4, y); ctx.arc(x, y, r * .4, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, r * .1, 0, 7); ctx.fill(); }
+      else if(name === "grid"){ var q = r * .8; [[-0.95, -0.95], [0.15, -0.95], [-0.95, 0.15], [0.15, 0.15]].forEach(function(o){ ctx.rect(x + o[0] * r, y + o[1] * r, q, q); }); ctx.stroke(); }
+      else if(name === "calendar"){ roundRectPath(ctx, x - r * .85, y - r * .65, r * 1.7, r * 1.5, 2); ctx.moveTo(x - r * .85, y - r * .2); ctx.lineTo(x + r * .85, y - r * .2); ctx.moveTo(x - r * .4, y - r * .95); ctx.lineTo(x - r * .4, y - r * .45); ctx.moveTo(x + r * .4, y - r * .95); ctx.lineTo(x + r * .4, y - r * .45); ctx.stroke(); }
+      ctx.restore();
+    };
+    return K;
+  }
+
+  var CARD_STYLES = {
+    // ---- 1. SCOREBOARD: one huge number, four key facts, one clear chart ----
+    scoreboard: {
+      bg: function(S){ S.bgDark(190); },
+      draw: function(S){
+        var c = S.ctx, D = S.D, th = S.theme, W = S.W, cx = W / 2, PX = S.PX, cw = S.cw, F = S.FONT, M = S.MONO;
+        S.header("center", th.a);
+        var digits = String(D.okN).length, size = Math.min(88, cw / (digits * 0.64));
+        c.save(); c.shadowColor = th.glow; c.shadowBlur = 30;
+        S.txt(String(D.okN), cx, 100 + 124, "800 " + size + "px " + M, "#fff", "center");
+        c.restore();
+        S.txt("CORRECT ANSWERS", cx, 248, "700 9px " + F, th.a, "center", 2.5);
+        S.seg([
+          { t: fmtAcc(D.acc) + " accuracy", font: "800 11.5px " + F, color: th.a },
+          { t: "  \u00b7  " + D.n + " attempts  \u00b7  " + fmtDur(D.durMs), font: "500 11.5px " + F, color: "rgba(255,255,255,0.8)" }
+        ], cx, 270, "center");
+
+        var tiles = [
+          [D.cpm !== null ? D.cpm.toFixed(1) : "\u2014", "PER MINUTE", "#00d4ff"],
+          [D.med !== null ? D.med.toFixed(1) + "s" : "\u2014", "TYPICAL ANSWER", "#b026ff"],
+          [D.best !== null ? D.best.toFixed(2) + "s" : "\u2014", "FASTEST", "#ffd60a"],
+          [String(D.streak), "BEST STREAK", "#00e676"]
+        ];
+        var tw = (cw - 18) / 4, th2 = 48, ty = 292;
+        tiles.forEach(function(t, i){
+          var x = PX + i * (tw + 6), g = c.createLinearGradient(0, ty, 0, ty + th2);
+          g.addColorStop(0, "rgba(255,255,255,0.07)"); g.addColorStop(1, "rgba(255,255,255,0.015)");
+          c.fillStyle = g; c.fillRect(x, ty, tw, th2);
+          c.strokeStyle = "rgba(255,255,255,0.09)"; c.lineWidth = 1; c.strokeRect(x + 0.5, ty + 0.5, tw - 1, th2 - 1);
+          c.fillStyle = t[2]; c.fillRect(x, ty, tw, 2);
+          S.txt(t[0], x + tw / 2, ty + 24, "800 17px " + M, t[2], "center");
+          S.txt(t[1], x + tw / 2, ty + 40, "600 6.6px " + F, "#c9c9c9", "center", 0.3);
+        });
+
+        // chart
+        S.txt(D.yTitle.replace("CORRECT ANSWERS", "ANSWERS"), PX, 372, "800 9px " + F, th.a, "left", 0.8);
+        if(D.stepLabel) S.txt(D.stepLabel + (D.cpm !== null ? "  \u00b7  dashed = avg " + D.cpm.toFixed(1) : ""), W - PX, 372, "500 9px " + F, "rgba(255,255,255,0.55)", "right");
+        var nb = D.blocks.length, top = 390, ch = 84, base = top + ch, mx = (D.maxBlock || 1) * 1.15;
+        var slot = cw / nb, bw = Math.min(30, slot * 0.66), bestI = 0;
+        D.blocks.forEach(function(b, i){ if(!b.partial && (D.blocks[bestI].partial || b.v > D.blocks[bestI].v)) bestI = i; });
+        c.strokeStyle = "rgba(255,255,255,0.12)"; c.lineWidth = 1; c.beginPath(); c.moveTo(PX, base + 0.5); c.lineTo(W - PX, base + 0.5); c.stroke();
+        D.blocks.forEach(function(b, i){
+          var bh = Math.max(2, b.v / mx * ch), x = PX + slot * i + (slot - bw) / 2;
+          c.fillStyle = i === bestI ? "#ffd60a" : th.a; c.globalAlpha = i === bestI ? 1 : 0.8;
+          roundRectPath(c, x, base - bh, bw, bh, 3); c.fill(); c.globalAlpha = 1;
+          S.txt(D.weekly ? String(Math.round(b.v)) : b.v.toFixed(1), x + bw / 2, base - bh - 4, "700 8px " + M, i === bestI ? "#ffd60a" : "rgba(255,255,255,0.8)", "center");
+          S.txt(b.label, x + bw / 2, base + 12, "600 8px " + F, "rgba(255,255,255,0.6)", "center");
+        });
+        if(D.cpm !== null && !D.weekly){
+          var ay = base - D.cpm / mx * ch;
+          c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 1; c.setLineDash([3, 3]);
+          c.beginPath(); c.moveTo(PX, ay); c.lineTo(W - PX, ay); c.stroke(); c.setLineDash([]);
+        }
+        if(D.insight) S.txt(D.insight, cx, 516, "700 11.5px " + F, D.insightUp ? "#00e676" : "#ffb800", "center");
+      }
+    },
+
+    // ---- 2. MOSAIC: every single answer as one square ----
+    mosaic: {
+      bg: function(S){ S.bgDark(170); },
+      draw: function(S){
+        var c = S.ctx, D = S.D, th = S.theme, W = S.W, PX = S.PX, cw = S.cw, F = S.FONT, M = S.MONO;
+        S.header("left", th.a);
+        c.save(); c.shadowColor = th.glow; c.shadowBlur = 24;
+        S.txt(fmtAcc(D.acc), PX, 196, pctFontFor(S.ctx, fmtAcc(D.acc), 58, 150, "800", M), "#fff", "left");
+        c.restore();
+        S.txt("ACCURACY", PX + 2, 212, "700 8.5px " + F, th.a, "left", 2);
+        S.txt(D.okN + " of " + D.n, W - PX, 168, "800 21px " + M, "#fff", "right");
+        S.txt("answers correct", W - PX, 183, "500 10px " + F, "rgba(255,255,255,0.65)", "right");
+        S.txt(fmtDur(D.durMs) + (D.cpm !== null ? "  \u00b7  " + D.cpm.toFixed(1) + " per min" : ""), W - PX, 207, "700 11.5px " + F, "rgba(255,255,255,0.9)", "right");
+
+        S.txt(D.weekly ? "EVERY ANSWER THIS WEEK" : "EVERY ANSWER, IN ORDER", PX, 246, "800 9px " + F, th.a, "left", 0.8);
+        var ly = S.mosaicGrid(256, 184);
+
+        var sy = Math.max(ly + 38, 470);
+        var stats = [[D.med !== null ? D.med.toFixed(1) + "s" : "\u2014", "TYPICAL ANSWER", "#b026ff"],
+                     [D.best !== null ? D.best.toFixed(2) + "s" : "\u2014", "FASTEST", "#ffd60a"],
+                     [String(D.wrong), "MISSED", "#ff2d55"]];
+        var cwid = cw / 3;
+        stats.forEach(function(t, i){
+          var x = PX + cwid * i + cwid / 2;
+          S.txt(t[0], x, sy, "800 20px " + M, t[2], "center");
+          S.txt(t[1], x, sy + 14, "600 7.5px " + F, "rgba(255,255,255,0.65)", "center", 0.5);
+        });
+      }
+    },
+
+    // ---- 3. PACE CURVE: accuracy, time per question curve, every answer as a square. tidy groups, small icons + short labels ----
+    pace: {
+      bg: function(S){ S.bgDark(160); },
+      draw: function(S){
+        var c = S.ctx, D = S.D, th = S.theme, W = S.W, PX = S.PX, cw = S.cw, F = S.FONT, M = S.MONO, dim = "rgba(255,255,255,0.62)";
+        // header: exactly the original look (mode, then date + time period)
+        var rp = (els.reportRange.textContent || "").split(" \u00b7 ");
+        var mlabel = D.weekly ? "WEEKLY REPORT" : ((D.sm.modes || []).join("  \u00b7  ") || "SESSION").toUpperCase();
+        S.txt(S.fit(mlabel, cw, "800 9px " + F), PX, 104, "800 9px " + F, "#fff", "left", 1.1);
+        S.txt(rp[0] || "", PX, 118, "500 9px " + F, "rgba(255,255,255,0.6)", "left");
+        if(rp[1]) S.txt(rp[1], PX, 131, "500 9px " + F, "rgba(255,255,255,0.6)", "left");
+
+        // headline: accuracy on the left, a ring on the right showing correct out of attempts
+        c.save(); c.shadowColor = th.glow; c.shadowBlur = 24;
+        S.txt(fmtAcc(D.acc), PX, 188, pctFontFor(S.ctx, fmtAcc(D.acc), 60, 226, "800", M), "#fff", "left");
+        c.restore();
+        S.txt("ACCURACY", PX + 2, 203, "700 8.5px " + F, th.a, "left", 2);
+        var rcx = W - PX - 38, rcy = 164, rr = 34;
+        c.lineCap = "round"; c.lineWidth = 7; c.strokeStyle = "rgba(255,255,255,0.1)";
+        c.beginPath(); c.arc(rcx, rcy, rr, 0, Math.PI * 2); c.stroke();
+        c.save(); c.shadowColor = th.glow; c.shadowBlur = 12; c.strokeStyle = th.a;
+        c.beginPath(); c.arc(rcx, rcy, rr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.005, Math.min(1, D.acc / 100))); c.stroke(); c.restore();
+        S.txt(String(D.okN), rcx, rcy + 3, "800 18px " + M, "#fff", "center");
+        S.txt("of " + D.n, rcx, rcy + 16, "600 8.5px " + F, dim, "center");
+
+        // two quiet facts under it: total time and average time per question, icon + number only
+        var f1 = "700 13px " + M, t1 = fmtDur(D.durMs), t2 = D.avg !== null ? D.avg.toFixed(1) + "s" : "\u2014";
+        S.icon("clock", PX + 6, 228, 6, th.a);
+        S.txt(t1, PX + 18, 233, f1, "#fff", "left");
+        var x2 = PX + 18 + S.width(t1, f1) + 22;
+        S.icon("stopwatch", x2 + 6, 228, 6, th.a);
+        S.txt(t2, x2 + 18, 233, f1, "#fff", "left");
+
+        // time per question curve
+        var top = 252, ch = 72, base = top + ch, pts = D.tfine, mxv = 0;
+        pts.forEach(function(p){ if(p.v > mxv) mxv = p.v; });
+        var ymax = Math.max(mxv, D.avg || 0, 1) * 1.2;
+        [0, 0.5, 1].forEach(function(f){
+          var gy = base - f * ch;
+          c.strokeStyle = f === 0 ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.07)"; c.lineWidth = 1;
+          c.beginPath(); c.moveTo(PX, gy + 0.5); c.lineTo(W - PX, gy + 0.5); c.stroke();
+          if(f !== 0.5) S.txt((ymax * f).toFixed(f === 0 ? 0 : 1) + "s", PX, gy - 3, "600 7.5px " + M, "rgba(255,255,255,0.4)", "left");
+        });
+        var xy = pts.map(function(p){ return { x: PX + p.x * cw, y: base - p.v / ymax * ch }; });
+        if(xy.length === 1) xy.push({ x: xy[0].x + 1, y: xy[0].y });
+        function path(){
+          c.moveTo(xy[0].x, xy[0].y);
+          for(var i = 1; i < xy.length - 1; i++){ var xm = (xy[i].x + xy[i + 1].x) / 2, ym = (xy[i].y + xy[i + 1].y) / 2; c.quadraticCurveTo(xy[i].x, xy[i].y, xm, ym); }
+          c.lineTo(xy[xy.length - 1].x, xy[xy.length - 1].y);
+        }
+        var ag = c.createLinearGradient(0, top, 0, base);
+        ag.addColorStop(0, th.a); ag.addColorStop(1, "rgba(0,0,0,0)");
+        c.save(); c.globalAlpha = 0.38; c.fillStyle = ag; c.beginPath(); path();
+        c.lineTo(xy[xy.length - 1].x, base); c.lineTo(xy[0].x, base); c.closePath(); c.fill(); c.restore();
+        c.save(); c.shadowColor = th.glow; c.shadowBlur = 10; c.strokeStyle = th.a; c.lineWidth = 2.2; c.lineJoin = "round";
+        c.beginPath(); path(); c.stroke(); c.restore();
+        if(D.avg !== null && !D.weekly){
+          var ay = base - D.avg / ymax * ch;
+          c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 1; c.setLineDash([3, 3]);
+          c.beginPath(); c.moveTo(PX, ay); c.lineTo(W - PX, ay); c.stroke(); c.setLineDash([]);
+        }
+        D.xticks.forEach(function(t){
+          var x = PX + t.x * cw, al = t.x < 0.02 ? "left" : (t.x > 0.98 ? "right" : "center");
+          S.txt(t.t, x, base + 13, "600 8px " + F, dim, al);
+        });
+
+        // every answer, in order
+        // every answer, one square each (no title needed)
+        var ly = S.mosaicGrid(366, 92, false);
+
+        // four tiles: icon, value, short label
+        var sy = Math.max(ly + 12, 490), tiles = [["target", D.med !== null ? D.med.toFixed(1) + "s" : "\u2014", "TYPICAL", "#b026ff"],
+                                   ["bolt", D.best !== null ? D.best.toFixed(2) + "s" : "\u2014", "FASTEST", "#ffd60a"],
+                                   ["flame", String(D.streak), "BEST STREAK", "#00e676"],
+                                   ["cross", String(D.wrong), "MISSED", "#ff2d55"]];
+        var tw2 = (cw - 18) / 4;
+        tiles.forEach(function(t, i){
+          var x = PX + i * (tw2 + 6);
+          c.fillStyle = "rgba(255,255,255,0.045)"; c.fillRect(x, sy, tw2, 50);
+          c.fillStyle = t[3]; c.fillRect(x, sy, 2, 50);
+          S.icon(t[0], x + tw2 / 2 + 1, sy + 12, 5.5, t[3]);
+          S.txt(t[1], x + tw2 / 2 + 1, sy + 31, "800 15px " + M, t[3], "center");
+          S.txt(t[2], x + tw2 / 2 + 1, sy + 43, "600 6.4px " + F, "rgba(255,255,255,0.65)", "center", 0.4);
+        });
+      }
+    },
+
+    // ---- 4. PAPER: a light, typographic, plain-English summary ----
+    paper: {
+      bg: function(S){
+        var c = S.ctx;
+        c.fillStyle = "#f3eee3"; c.fillRect(0, 0, S.W, S.H);
+        c.strokeStyle = "rgba(0,0,0,0.14)"; c.lineWidth = 1; c.strokeRect(8.5, 8.5, S.W - 17, S.H - 17);
+      },
+      draw: function(S){
+        var c = S.ctx, D = S.D, W = S.W, PX = S.PX, cw = S.cw, F = S.FONT, M = S.MONO, SF = S.SERIF;
+        var ink = "#151515", dim = "#6b6558", accent = D.acc >= 80 ? "#1b8a4b" : (D.acc >= 50 ? "#c27a05" : "#c8372d");
+        var label = D.weekly ? "WEEKLY REPORT" : ((D.sm.modes || []).join("  \u00b7  ") || "SESSION").toUpperCase();
+        S.txt(S.fit(label, cw, "800 10px " + F), PX, 108, "800 10px " + F, dim, "left", 1.2);
+        S.txt(S.fit(els.reportRange.textContent || "", cw, "500 11px " + F), PX, 125, "500 11px " + F, dim, "left");
+
+        var big = "800 31px " + SF;
+        S.txt("I solved", PX, 172, big, ink);
+        S.seg([{ t: D.okN + " problems", font: big, color: accent }], PX, 206);
+        S.seg([{ t: "in " + fmtDur(D.durMs) + ".", font: big, color: ink }], PX, 240);
+        S.seg([
+          { t: fmtAcc(D.acc) + " right", font: "700 13px " + F, color: ink },
+          { t: D.cpm !== null ? "  \u00b7  " + D.cpm.toFixed(1) + " a minute" : "", font: "500 13px " + F, color: dim }
+        ], PX, 266);
+
+        function rule(y, strong){ c.strokeStyle = strong ? ink : "rgba(0,0,0,0.16)"; c.lineWidth = strong ? 1.4 : 1; c.beginPath(); c.moveTo(PX, y + 0.5); c.lineTo(W - PX, y + 0.5); c.stroke(); }
+        rule(282, true);
+        var rows = [["Typical answer", D.med !== null ? D.med.toFixed(1) + " s" : "\u2014"],
+                    ["Fastest", D.best !== null ? D.best.toFixed(2) + " s" : "\u2014"],
+                    ["Best streak", D.streak + " in a row"]];
+        rows.forEach(function(r, i){
+          var y = 282 + (i + 1) * 34;
+          S.txt(r[0].toUpperCase(), PX, y - 11, "700 9.5px " + F, dim, "left", 1);
+          S.txt(r[1], W - PX, y - 9, "800 20px " + M, ink, "right");
+          rule(y, i === rows.length - 1);
+        });
+
+        S.txt("HOW LONG ANSWERS TOOK", PX, 410, "800 9.5px " + F, dim, "left", 1.2);
+        var okT = D.okT;
+        if(okT.length >= 5){
+          var st = niceCeil(D.p90 / 3, [1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 120, 300]);
+          var edges = [0, st, st * 2, st * 3], cnt = [0, 0, 0, 0];
+          okT.forEach(function(t){ var b = t < st ? 0 : t < st * 2 ? 1 : t < st * 3 ? 2 : 3; cnt[b]++; });
+          var labels = ["under " + st + "s", st + "\u2013" + st * 2 + "s", st * 2 + "\u2013" + st * 3 + "s", st * 3 + "s +"];
+          var mxc = Math.max.apply(null, cnt), topI = cnt.indexOf(mxc);
+          cnt.forEach(function(v, i){
+            var y = 424 + i * 20;
+            S.txt(labels[i], PX, y + 12, "600 9.5px " + F, ink, "left");
+            var bx = PX + 66, bwid = cw - 66 - 34, w = Math.max(v ? 2 : 0, v / mxc * bwid);
+            c.fillStyle = "rgba(0,0,0,0.07)"; c.fillRect(bx, y + 2, bwid, 13);
+            c.fillStyle = i === topI ? accent : ink; c.fillRect(bx, y + 2, w, 13);
+            S.txt(String(v), W - PX, y + 12, "700 10px " + M, ink, "right");
+          });
+          var under = Math.round(okT.filter(function(t){ return t < D.p90 + 1e-9; }).length / okT.length * 100);
+          S.txt("9 in 10 answers took under " + D.p90.toFixed(0) + " s.", PX, 518, "italic 500 12px " + SF, dim, "left");
+        } else {
+          S.txt("Needs at least 5 correct answers", PX, 440, "500 11px " + F, dim, "left");
+        }
+      }
+    }
+  };
+
+  function downloadReportPNG(fmt){
+    var sel = document.getElementById("reportStyle");
+    var style = (sel && sel.value) || "scoreboard";
+    try{ window.localStorage.setItem(CARD_STYLE_KEY, style); }catch(e){}
+    if(style === "classic") return downloadClassicPNG(fmt);
+    if(!lastReportSummary) return;
+    var sm = lastReportSummary, entries = lastReportEntries || [];
+    if(!entries.length) return;
+    var tall = fmt !== "3:4", DY = tall ? 0 : 76, W = 360, H = tall ? 640 : 480;
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = H * 3;
+    var ctx = canvas.getContext("2d");
+    ctx.scale(3, 3);
+    var D = cardData(sm, entries), theme = tierColors(sm.accuracy);
+    var def = CARD_STYLES[style] || CARD_STYLES.scoreboard;
+    var S = cardKit(ctx, W, H, DY, theme, D);
+    def.bg(S);
+    ctx.translate(0, -DY);
+    def.draw(S);
+    canvas.toBlob(function(blob){
+      if(!blob) return;
+      var url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url;
+      a.download = "mental-math-" + style + "-" + (sm.weekly ? "weekly-" : "session-") + new Date(sm.endedAt).toISOString().slice(0, 10) + (tall ? "" : "-3x4") + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }, "image/png");
+  }
+
+  function downloadClassicPNG(fmt){
     if(!lastReportSummary) return;
     var sm = lastReportSummary, entries = lastReportEntries || [];
     var theme = tierColors(sm.accuracy);
     var FONT = "-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
     var MONO = "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace";
-    // 9:16 story (1080x1920), content inside IG/TikTok safe zone
-    var W = 360, H = 640, cx = W / 2, PX = 24, cw = W - PX * 2;
+    // 9:16 story (1080x1920, content inside the IG/TikTok safe zone) or 3:4 post (1080x1440)
+    var tall = fmt !== "3:4";
+    var DY = tall ? 0 : 70;
+    var W = 360, H = tall ? 640 : 480, cx = W / 2, PX = 24, cw = W - PX * 2;
     var canvas = document.createElement("canvas");
-    canvas.width = 1080; canvas.height = 1920;
+    canvas.width = 1080; canvas.height = H * 3;
     var ctx = canvas.getContext("2d");
     ctx.scale(3, 3);
 
@@ -2100,10 +3064,11 @@
     bg.addColorStop(0, "#141414"); bg.addColorStop(0.55, "#050505"); bg.addColorStop(1, "#000");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     var rcy = 213, rr = 44;
-    var glow = ctx.createRadialGradient(cx, rcy, 10, cx, rcy, 250);
+    var glow = ctx.createRadialGradient(cx, rcy - DY, 10, cx, rcy - DY, 250);
     glow.addColorStop(0, theme.glow); glow.addColorStop(1, "rgba(0,0,0,0)");
     ctx.globalAlpha = 0.28; ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
     ctx.strokeStyle = "rgba(255,255,255,0.09)"; ctx.lineWidth = 1; ctx.strokeRect(8.5, 8.5, W - 17, H - 17);
+    ctx.translate(0, -DY);
 
     // header
     var tg = ctx.createLinearGradient(cx - 80, 0, cx + 80, 0);
@@ -2144,7 +3109,7 @@
     ctx.restore();
     ctx.save();
     ctx.shadowColor = theme.glow; ctx.shadowBlur = 18;
-    txt(Math.round(sm.accuracy) + "%", cx, rcy + 8, "800 26px " + MONO, "#fff");
+    txt(fmtAcc(sm.accuracy), cx, rcy + 8, pctFontFor(ctx, fmtAcc(sm.accuracy), 26, 72, "800", MONO), "#fff");
     ctx.restore();
     txt("ACCURACY", cx, rcy + 22, "700 7.5px " + FONT, theme.a, "center", 1);
 
@@ -2251,7 +3216,7 @@
       if(!blob) return;
       var url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url;
-      a.download = "mental-math-" + (sm.weekly ? "weekly-" : "session-") + new Date(sm.endedAt).toISOString().slice(0, 10) + ".png";
+      a.download = "mental-math-" + (sm.weekly ? "weekly-" : "session-") + new Date(sm.endedAt).toISOString().slice(0, 10) + (tall ? "" : "-3x4") + ".png";
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }, "image/png");
   }
@@ -2274,6 +3239,7 @@
 
   function tickStopwatch(){
     els.stopwatch.textContent = formatStopwatch(currentSessionElapsedMs());
+    updateGoalStrip();
   }
 
   function startStopwatch(){
@@ -2332,7 +3298,6 @@
   }
 
   function enterIdle(){
-    voiceEnd();
     state.phase = "idle";
     if(state.memoryTimeoutId){
       clearTimeout(state.memoryTimeoutId);
@@ -2355,9 +3320,9 @@
 
   // ---------- flow ----------
   function nextProblem(){
+    if(state.grace) flushGrace();
     resumeStopwatch();
     if(!state.started) return;
-    voiceReset();
     if(state.memoryTimeoutId){
       clearTimeout(state.memoryTimeoutId);
       state.memoryTimeoutId = null;
@@ -2383,11 +3348,9 @@
     updateActionButton();
     showVirtualKeyboard();
     focusAnswer();
-    voiceOnAnswering();
   }
 
   function startMemoryShowing(){
-    if(voice.on){ voiceMemory(); return; }
     state.phase = "memory-showing";
     els.problemDisplay.textContent = state.problem.displayText;
     els.answerInput.disabled = true;
@@ -2420,16 +3383,41 @@
     }, ms);
   }
 
+  var GRACE_MS = 3000;
+
+  // A wrong answer is held silently for 3s so a mistyped digit can still be fixed.
+  // Nothing on screen changes during the hold.
   function submitAnswer(raw){
     if(state.phase !== "answering") return;
-    voiceStopListening();
     var elapsed = (performance.now() - state.startTime) / 1000;
+    var result = checkAnswer(state.problem, raw);
+
+    if(!state.fastMode && result.status !== "Correct"){
+      if(!state.grace){
+        state.grace = { result: result, elapsed: elapsed, timer: setTimeout(flushGrace, GRACE_MS) };
+      }
+      return;
+    }
+    if(state.grace){ clearTimeout(state.grace.timer); state.grace = null; }
+    commitAnswer(result, elapsed);
+  }
+
+  function flushGrace(){
+    var g = state.grace;
+    if(!g) return;
+    clearTimeout(g.timer);
+    state.grace = null;
+    if(state.phase !== "answering") return;
+    commitAnswer(g.result, g.elapsed);
+  }
+
+  function commitAnswer(result, elapsed){
     var problem = state.problem;
-    var result = checkAnswer(problem, raw);
 
     log.push({
       timestamp: new Date().toISOString(),
       sessionId: state.sessionId,
+      goalId: state.goalId || null,
       modeLabel: modeLabel(problem.mode),
       modeKey: problem.modeKey,
       target: problem.displayText,
@@ -2437,12 +3425,11 @@
       submitted: result.submittedDisplay,
       timeTaken: elapsed,
       status: result.status,
-      fast: state.fastMode,
-      voice: voice.on
+      fast: state.fastMode
     });
     saveLog();
 
-    if(state.fastMode && !voice.on && result.status === "Correct"){
+    if(state.fastMode && result.status === "Correct"){
       // fast mode: no review screen, the clock keeps running, next problem appears at once
       renderStats();
       renderHistory();
@@ -2463,7 +3450,6 @@
     els.answerInput.disabled = true;
     setWeekdayButtonsDisabled(true);
     updateActionButton();
-    voiceAfterSubmit(result, elapsed);
   }
 
   // ---------- events ----------
@@ -2471,6 +3457,7 @@
     tab.addEventListener("click", function(){
       var mode = tab.getAttribute("data-mode");
       if(mode === state.mode) return;
+      goalSettingsChanged();
       state.mode = mode;
       hideVirtualKeyboard();
       renderModeUI();
@@ -2483,28 +3470,52 @@
     });
   });
 
+  function startSession(){
+    if(state.started) return;
+    state.started = true;
+    state.sessionId = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    state.sessionStartedAt = new Date().toISOString();
+    var g = activeGoal();
+    state.goalId = (g && g.cfg.mode === state.mode) ? g.id : null;
+    if(state.goalId) lockControls(true);
+    els.startStopBtn.textContent = "Stop";
+    els.startStopBtn.classList.add("stop-state");
+    startStopwatch();
+    renderStats();
+    if(state.liveTimer) clearInterval(state.liveTimer);
+    state.liveTimer = setInterval(saveLive, 5000);
+    saveLive();
+    nextProblem();
+  }
+
+  function stopSession(){
+    if(!state.started) return;
+    flushGrace();
+    state.started = false;
+    els.startStopBtn.textContent = "Start";
+    els.startStopBtn.classList.remove("stop-state");
+    stopStopwatch();
+    if(state.liveTimer){ clearInterval(state.liveTimer); state.liveTimer = null; }
+    finalizeSession();
+    var ag = activeGoal();
+    if(state.goalId && ag){ ag.cfg = cfgNow(); ag.label = cfgLabel(ag.cfg); saveGoals(); }
+    lockControls(false);
+    state.goalId = null;
+    renderStats();
+    if(typeof renderTimePanel === "function") renderTimePanel();
+    enterIdle();
+    els.hint.textContent = "Press Start to resume";
+    updateGoalStrip();
+  }
+
   els.startStopBtn.addEventListener("click", function(){
-    if(state.started){
-      state.started = false;
-      els.startStopBtn.textContent = "Start";
-      els.startStopBtn.classList.remove("stop-state");
-      stopStopwatch();
-      finalizeSession();
-      enterIdle();
-      els.hint.textContent = "Press Start to resume";
-    } else {
-      state.started = true;
-      state.sessionId = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-      state.sessionStartedAt = new Date().toISOString();
-      els.startStopBtn.textContent = "Stop";
-      els.startStopBtn.classList.add("stop-state");
-      startStopwatch();
-      nextProblem();
-    }
+    if(state.started){ stopSession(); } else { startSession(); }
   });
 
   els.reportCloseBtn.addEventListener("click", closeReport);
-  els.reportDownloadBtn.addEventListener("click", downloadReportPNG);
+  els.reportDownloadBtn.addEventListener("click", function(){ downloadReportPNG("9:16"); });
+  (function(){ var sel = document.getElementById("reportStyle"); try{ var v = window.localStorage.getItem(CARD_STYLE_KEY); if(v && sel) sel.value = v; }catch(e){} })();
+  document.getElementById("reportDownloadBtn43").addEventListener("click", function(){ downloadReportPNG("3:4"); });
   els.reportOverlay.addEventListener("click", function(e){
     if(e.target === els.reportOverlay) closeReport();
   });
@@ -2527,10 +3538,16 @@
     }
   });
 
+  document.getElementById("rutDeg").addEventListener("input", function(){
+    state.rutDeg = parseInt(this.value, 10);
+    document.getElementById("rutDegValue").textContent = String(state.rutDeg);
+    if(state.mode === "ruth"){ renderStats(); nextProblem(); }
+  });
+
   els.digitSlider.addEventListener("input", function(){
     state.cubeDigits = parseInt(els.digitSlider.value, 10);
     els.digitValue.textContent = String(state.cubeDigits);
-    if(state.mode === "cuberoot"){
+    if(state.mode === "ruth"){
       renderStats();
       nextProblem();
     }
@@ -2586,7 +3603,7 @@
   }
 
   function fastActive(){
-    return state.fastMode && !voice.on && state.phase === "answering" && state.problem && state.mode !== "dayofweek";
+    return state.fastMode && state.phase === "answering" && state.problem && state.mode !== "dayofweek";
   }
 
   els.answerInput.addEventListener("beforeinput", function(e){
@@ -2635,6 +3652,10 @@
   }
 
   document.addEventListener("keydown", function(e){
+    if(!gel.overlay.hidden){
+      if(e.key === "Escape"){ e.preventDefault(); closeGoalPanel(); }
+      return;
+    }
     if(!els.reportOverlay.hidden){
       if(e.key === "Enter" || e.key === "Escape" || e.key === " "){
         e.preventDefault();
@@ -2706,6 +3727,137 @@
     }
   });
 
+
+  // ================= TIME TRAINED + BACKUP =================
+  var BACKUP_META_KEY = "mmt_lastbackup_v1";
+  function tbEl(id){ return document.getElementById(id); }
+  function tbDur(ms){
+    var m = Math.round(ms / 60000), h = Math.floor(m / 60);
+    if(h >= 1) return h + "h " + pad2(m % 60) + "m";
+    var sec = Math.round(ms / 1000);
+    return m >= 1 ? m + "m" : sec + "s";
+  }
+  function renderTimePanel(){
+    var now = new Date(), midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), weekAgo = now.getTime() - 7 * 86400000;
+    var today = 0, week = 0, all = 0, byMode = {};
+    sessions.forEach(function(sm){
+      var d = sm.durationMs || 0, t = new Date(sm.endedAt).getTime();
+      all += d; if(t >= midnight) today += d; if(t >= weekAgo) week += d;
+      // share the session's time between the modes it used, by how long each mode's answers took
+      var ents = log.filter(function(e){ return e.sessionId === sm.id; }), parts = {}, tot = 0;
+      ents.forEach(function(e){ parts[e.modeLabel] = (parts[e.modeLabel] || 0) + e.timeTaken; tot += e.timeTaken; });
+      var names = Object.keys(parts);
+      if(!names.length){ var nm = (sm.modes && sm.modes[0]) || "Other"; byMode[nm] = (byMode[nm] || 0) + d; }
+      else names.forEach(function(nm){ byMode[nm] = (byMode[nm] || 0) + d * parts[nm] / tot; });
+    });
+    tbEl("tbToday").textContent = tbDur(today);
+    tbEl("tbWeek").textContent = tbDur(week);
+    tbEl("tbAll").textContent = tbDur(all);
+    tbEl("tbCount").textContent = String(sessions.length);
+    var names2 = Object.keys(byMode).sort(function(a, b){ return byMode[b] - byMode[a]; });
+    tbEl("tbModes").innerHTML = names2.map(function(nm){ return "<div><span>" + escapeHtml(nm) + "</span><span>" + tbDur(byMode[nm]) + "</span></div>"; }).join("");
+
+    var meta = null; try{ meta = JSON.parse(window.localStorage.getItem(BACKUP_META_KEY) || "null"); }catch(e){}
+    var st = tbEl("tbStatus"), warn = false, msg;
+    if(!sessions.length && !log.length){ msg = "Nothing to back up yet."; }
+    else if(!meta){ msg = "Never backed up. Back up now so an app update can't cost you your history."; warn = true; }
+    else {
+      var since = Math.max(0, sessions.length - (meta.sessions || 0)), age = (Date.now() - new Date(meta.at).getTime()) / 86400000;
+      msg = "Last backup: " + new Date(meta.at).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) +
+            (since ? " \u00b7 " + since + " new session" + (since === 1 ? "" : "s") + " since" : " \u00b7 up to date");
+      if(since >= 3 || (since >= 1 && age > 7)) warn = true;
+    }
+    st.textContent = msg; st.classList.toggle("warn", warn);
+    if(dockBody && !dockBody.hidden) renderModeHours();
+  }
+  function markBackup(){
+    try{ window.localStorage.setItem(BACKUP_META_KEY, JSON.stringify({ at: new Date().toISOString(), sessions: sessions.length, attempts: log.length })); }catch(e){}
+    renderTimePanel();
+  }
+  function buildBackup(){
+    var data = {};
+    for(var i = 0; i < window.localStorage.length; i++){
+      var k = window.localStorage.key(i);
+      if((k.indexOf("mmt_") === 0 || k.indexOf("calcke") === 0) && k !== LIVE_KEY && k !== BACKUP_META_KEY) data[k] = window.localStorage.getItem(k);
+    }
+    var total = sessions.reduce(function(a, s2){ return a + (s2.durationMs || 0); }, 0);
+    return JSON.stringify({ app: "calcke", format: 1, exportedAt: new Date().toISOString(), summary: { sessions: sessions.length, attempts: log.length, totalMs: total }, data: data });
+  }
+  function showBackupText(text, note){
+    var ta = tbEl("tbText"); ta.hidden = false; ta.value = text; tbEl("tbTextRow").hidden = true;
+    try{ ta.focus(); ta.select(); }catch(e){}
+    if(note) alert(note);
+  }
+  function copyText(text){
+    try{ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; }); }catch(e){}
+    return Promise.resolve(false);
+  }
+  tbEl("tbBackup").addEventListener("click", function(){
+    var text = buildBackup(), name = "calcke-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    var file = null; try{ file = new File([text], name, { type: "application/json" }); }catch(e){}
+    function fallback(){
+      // no share sheet: try a normal download, and always leave the text on screen to copy
+      try{
+        var url = URL.createObjectURL(new Blob([text], { type: "application/json" })), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      }catch(e){}
+      markBackup();
+      showBackupText(text, "If no file was saved, copy the text that now shows below and keep it in a note or chat to yourself. You can restore from it with \"Paste to restore\".");
+    }
+    if(file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+      navigator.share({ files: [file], title: "calcke backup" }).then(markBackup, function(err){ if(!(err && err.name === "AbortError")) fallback(); });
+    } else fallback();
+  });
+  tbEl("tbCopy").addEventListener("click", function(){
+    var text = buildBackup();
+    copyText(text).then(function(ok){
+      if(ok){ markBackup(); alert("Backup copied. Paste it somewhere safe (a note or a chat to yourself)."); }
+      else { markBackup(); showBackupText(text, "Couldn't copy automatically. Copy the text that now shows below."); }
+    });
+  });
+  tbEl("tbRestore").addEventListener("click", function(){ tbEl("tbFile").value = ""; tbEl("tbFile").click(); });
+  tbEl("tbFile").addEventListener("change", function(){
+    var f = tbEl("tbFile").files && tbEl("tbFile").files[0]; if(!f) return;
+    var r = new FileReader(); r.onload = function(){ restoreBackup(String(r.result || "")); }; r.onerror = function(){ alert("Couldn't read that file."); };
+    r.readAsText(f);
+  });
+  tbEl("tbPaste").addEventListener("click", function(){
+    var ta = tbEl("tbText"); ta.hidden = false; ta.value = ""; tbEl("tbTextRow").hidden = false; ta.focus();
+  });
+  tbEl("tbTextGo").addEventListener("click", function(){ restoreBackup(tbEl("tbText").value); });
+
+  function restoreBackup(text){
+    if(state.started){ alert("Stop the session first, then restore."); return; }
+    var obj; try{ obj = JSON.parse(text); }catch(e){ obj = null; }
+    if(!obj || obj.app !== "calcke" || !obj.data){ alert("That doesn't look like a calcke backup."); return; }
+    function arr(str){ try{ var v = JSON.parse(str); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+    var inLog = arr(obj.data[STORAGE_KEY]), inSess = arr(obj.data[SESSIONS_KEY]), inGoals = arr(obj.data[GOALS_KEY]);
+    var logKey = function(e){ return e.timestamp + "|" + e.sessionId + "|" + e.target + "|" + e.submitted; };
+    var seen = {}; log.forEach(function(e){ seen[logKey(e)] = 1; });
+    var addLog = inLog.filter(function(e){ return e && e.timestamp && !seen[logKey(e)]; });
+    var sIds = {}; sessions.forEach(function(x){ sIds[x.id] = 1; });
+    var addSess = inSess.filter(function(x){ return x && x.id && !sIds[x.id]; });
+    var gById = {}; goals.forEach(function(g){ gById[g.id] = g; });
+    var addGoals = inGoals.filter(function(g){ return g && g.id && !gById[g.id]; });
+    var upGoals = inGoals.filter(function(g){ return g && g.id && gById[g.id] && (g.totalMs || 0) > (gById[g.id].totalMs || 0); });
+    var when = obj.exportedAt ? new Date(obj.exportedAt).toLocaleDateString() : "unknown date";
+    if(!confirm("Backup from " + when + ".\n\nAdds " + addSess.length + " sessions and " + addLog.length + " answers that aren't on this device yet. Nothing already here is deleted. Continue?")) return;
+    log = log.concat(addLog).sort(function(a, b){ return a.timestamp < b.timestamp ? -1 : a.timestamp > b.timestamp ? 1 : 0; });
+    sessions = sessions.concat(addSess).sort(function(a, b){ return a.endedAt < b.endedAt ? -1 : a.endedAt > b.endedAt ? 1 : 0; });
+    goals = goals.concat(addGoals).map(function(g){ var u = upGoals.filter(function(x){ return x.id === g.id; })[0]; return u || g; });
+    saveLog(); saveSessions(); saveGoals();
+    // settings from the backup only fill in what this device doesn't have yet
+    Object.keys(obj.data).forEach(function(k){
+      if(k === STORAGE_KEY || k === SESSIONS_KEY || k === GOALS_KEY || k === LIVE_KEY || k === BACKUP_META_KEY) return;
+      if(k.indexOf("mmt_") !== 0 && k.indexOf("calcke") !== 0) return;
+      try{ if(window.localStorage.getItem(k) === null) window.localStorage.setItem(k, obj.data[k]); }catch(e){}
+    });
+    markBackup();
+    alert("Restored: " + addSess.length + " sessions and " + addLog.length + " answers added.");
+    window.location.reload();
+  }
+  renderTimePanel();
+
   els.clearHistory.addEventListener("click", function(){
     var key = currentModeKey();
     var hasEntries = log.some(function(e){ return e.modeKey === key; });
@@ -2720,593 +3872,16 @@
 
   els.clearAllData.addEventListener("click", function(){
     if(!log.length && !sessions.length){ return; }
-    var confirmed = window.confirm("Clear ALL saved data — every mode's history and every past session? This cannot be undone.");
+    var confirmed = window.confirm("Clear ALL saved data — every mode's history and every past session? Training goals and their progress totals are kept. This cannot be undone. (Tip: press Back up now first.)");
     if(!confirmed) return;
     log = [];
     sessions = [];
     saveLog();
     saveSessions();
     renderStats();
+    renderTimePanel();
     renderHistory();
     if(!els.historySection.hidden) renderSessionsTrend();
-  });
-
-  // <voice-pure>
-  var V_ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
-  var V_TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
-  var V_ORD = ["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth"];
-
-  function words999(n){
-    var out = [];
-    if(n >= 100){ out.push(V_ONES[Math.floor(n / 100)] + " hundred"); n = n % 100; }
-    if(n > 0){
-      if(n < 20) out.push(V_ONES[n]);
-      else out.push(V_TENS[Math.floor(n / 10)] + (n % 10 ? "-" + V_ONES[n % 10] : ""));
-    }
-    return out.join(" ");
-  }
-
-  // Up to 9 digits: spoken as a normal number. Longer: read in groups of three so it stays easy to follow.
-  function sayInt(str){
-    str = String(str).replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
-    if(!str) return "zero";
-    if(str === "0") return "zero";
-    if(str.length <= 9){
-      var n = parseInt(str, 10), parts = [];
-      var mil = Math.floor(n / 1000000), th = Math.floor((n % 1000000) / 1000), rest = n % 1000;
-      if(mil) parts.push(words999(mil) + " million");
-      if(th) parts.push(words999(th) + " thousand");
-      if(rest) parts.push(words999(rest));
-      return parts.join(" ");
-    }
-    var groups = [];
-    for(var i = str.length; i > 0; i -= 3) groups.unshift(str.slice(Math.max(0, i - 3), i));
-    return groups.map(function(g, idx){
-      if(idx === 0) return words999(parseInt(g, 10));
-      var z = g.match(/^0*/)[0].length;
-      if(z === 3) return "zero zero zero";
-      return new Array(z + 1).join("zero ") + words999(parseInt(g, 10));
-    }).join(", ");
-  }
-
-  function sayDigits(str){
-    return String(str).replace(/[^0-9]/g, "").split("").map(function(d){ return V_ONES[+d]; }).join(" ");
-  }
-
-  function sayDecimal(str){
-    var s = /e/i.test(str) ? String(parseFloat(str)) : String(str);
-    var p = s.split(".");
-    return p.length > 1 ? sayInt(p[0]) + " point " + sayDigits(p[1]) : sayInt(p[0]);
-  }
-
-  function ordinalWords(n){
-    if(n < 20) return V_ORD[n];
-    if(n === 20) return "twentieth";
-    if(n === 30) return "thirtieth";
-    return V_TENS[Math.floor(n / 10)] + "-" + V_ORD[n % 10];
-  }
-
-  function sayYear(y){
-    if(y >= 2000 && y <= 2009) return "two thousand" + (y % 100 ? " " + V_ONES[y % 100] : "");
-    var hi = Math.floor(y / 100), lo = y % 100;
-    var head = words999(hi);
-    if(lo === 0) return head + " hundred";
-    return head + " " + (lo < 10 ? "oh " + V_ONES[lo] : words999(lo));
-  }
-
-  function promptTextFor(p, withSpec){
-    if(p.mode === "sqrt"){
-      return "Square root of " + sayInt(p.displayText) + (withSpec ? ", to " + p.sigFigs + " significant figures" : "") + ".";
-    }
-    if(p.mode === "dayofweek"){
-      var m = /^([A-Za-z]+) (\d+), (\d+)$/.exec(p.displayText);
-      if(m) return "What day of the week is " + m[1] + " " + ordinalWords(parseInt(m[2], 10)) + ", " + sayYear(parseInt(m[3], 10)) + "?";
-      return "What day of the week is " + p.displayText + "?";
-    }
-    if(p.mode === "cuberoot") return "Cube root of " + sayInt(p.displayText) + ".";
-    if(p.mode === "multiply"){
-      var ab = p.displayText.split("\u00d7");
-      return sayInt(ab[0]) + " times " + sayInt(ab[1]) + ".";
-    }
-    return p.displayText;
-  }
-
-  function answerSpeech(p){
-    if(p.mode === "sqrt") return sayDecimal(p.target);
-    if(p.mode === "dayofweek") return p.target;
-    if(p.mode === "memory") return p.target.match(/.{1,3}/g).map(sayDigits).join(", ");
-    return sayInt(p.target);
-  }
-
-  // ---- spoken words -> digits
-  var V_SMALL = {}, V_TEN = {};
-  V_ONES.forEach(function(w, i){ V_SMALL[w] = i; });
-  V_SMALL.oh = 0;
-  V_TENS.forEach(function(w, i){ if(w) V_TEN[w] = i * 10; });
-  var V_SCALE = { thousand: 1e3, million: 1e6, billion: 1e9 };
-  var V_ALIAS = { to: "two", too: "two", "for": "four", fore: "four", ate: "eight", won: "one", tree: "three", sicks: "six", nein: "nine" };
-
-  function spokenToDigits(text){
-    var t = String(text || "").toLowerCase()
-      .replace(/[-\u2013\u2014]/g, " ")
-      .replace(/(\d),(?=\d)/g, "$1")
-      .replace(/[,;:?!]/g, " ")
-      .replace(/\b(point|dot|decimal)\b/g, " . ");
-    var toks = t.split(/\s+/).filter(Boolean);
-    var out = "", g = null;
-    function flush(){ if(g){ out += String(g.total + g.cur); g = null; } }
-    for(var i = 0; i < toks.length; i++){
-      var w = toks[i];
-      if(/^[0-9.]+$/.test(w)){ flush(); out += w; continue; }
-      if(V_ALIAS[w]) w = V_ALIAS[w];
-      if(w === "double" || w === "triple" || w === "quadruple"){
-        var nx = toks[i + 1]; if(nx && V_ALIAS[nx]) nx = V_ALIAS[nx];
-        var dv = /^\d$/.test(nx || "") ? +nx : (V_SMALL[nx] !== undefined && V_SMALL[nx] < 10 ? V_SMALL[nx] : null);
-        if(dv !== null){ flush(); out += new Array((w === "double" ? 2 : w === "triple" ? 3 : 4) + 1).join(String(dv)); i++; }
-        continue;
-      }
-      if(w === "and" || w === "a"){ continue; }
-      if(V_SMALL[w] !== undefined){
-        var v = V_SMALL[w];
-        if(g && g.last === "tens" && v >= 1 && v <= 9){ g.cur += v; g.last = "unit"; }
-        else if(g && (g.last === "hundred" || g.last === "scale") && v >= 1){ g.cur += v; g.last = v < 10 ? "unit" : "teen"; }
-        else { flush(); g = { total: 0, cur: v, last: v < 10 ? "unit" : "teen" }; }
-      } else if(V_TEN[w] !== undefined){
-        if(g && (g.last === "hundred" || g.last === "scale")){ g.cur += V_TEN[w]; g.last = "tens"; }
-        else { flush(); g = { total: 0, cur: V_TEN[w], last: "tens" }; }
-      } else if(w === "hundred"){
-        if(g && g.cur > 0 && g.cur < 100 && g.last !== "hundred"){ g.cur *= 100; g.last = "hundred"; }
-        else { flush(); g = { total: 0, cur: 100, last: "hundred" }; }
-      } else if(V_SCALE[w]){
-        if(g){ g.total += (g.cur || 1) * V_SCALE[w]; g.cur = 0; g.last = "scale"; }
-        else g = { total: V_SCALE[w], cur: 0, last: "scale" };
-      } else {
-        flush();
-      }
-    }
-    flush();
-    return out;
-  }
-
-  function parseWeekday(text){
-    var t = String(text || "").toLowerCase();
-    var rx = [/\bmon(day)?s?\b/, /\btue(s(day)?)?\b/, /\bwed(nesday)?\b/, /\bthu(r(s(day)?)?)?\b/, /\bfri(day)?\b/, /\bsat(urday)?\b/, /\bsun(day)?\b/];
-    for(var i = 0; i < rx.length; i++) if(rx[i].test(t)) return WEEKDAYS[i];
-    return null;
-  }
-
-  function parseCommand(text){
-    var t = " " + String(text || "").toLowerCase().replace(/[^a-z' ]/g, " ") + " ";
-    if(/\b(repeat|again|come again|pardon|one more time|what was that)\b/.test(t)) return "repeat";
-    if(/\b(skip|pass|give up|dunno|i don'?t know|no idea)\b/.test(t)) return "skip";
-    if(/\b(stop|quit|exit|finish|end session|that'?s enough|i'?m done)\b/.test(t)) return "stop";
-    if(/\b(slower|slow down)\b/.test(t)) return "slower";
-    if(/\b(faster|speed up)\b/.test(t)) return "faster";
-    return null;
-  }
-
-  // Returns the answer as the trainer expects it, or null when nothing usable was heard.
-  function parseAnswer(text, mode){
-    if(mode === "dayofweek"){
-      var d = parseWeekday(text);
-      if(d) return d;
-      var n = spokenToDigits(text).replace(/\./g, "");
-      return /^[1-7]$/.test(n) ? WEEKDAYS[parseInt(n, 10) - 1] : null;
-    }
-    var s = spokenToDigits(text);
-    if(mode === "sqrt"){
-      if(!/\d/.test(s)) return null;
-      var parts = s.split(".");
-      s = parts[0] + (parts.length > 1 ? "." + parts.slice(1).join("") : "");
-      if(s.charAt(0) === ".") s = "0" + s;
-      return isNaN(parseFloat(s)) ? null : s;
-    }
-    s = s.replace(/\./g, "");
-    return s.length ? s : null;
-  }
-  // </voice-pure>
-
-  // ===== VOICE MODE: the trainer asks out loud, you answer out loud =====
-  var VOICE_KEY = "mmt_voice_v1";
-  var synth = window.speechSynthesis || null;
-  var SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-  var IS_ELECTRON = /Electron/i.test(navigator.userAgent);
-  var CapSR = null;
-  try{
-    if(window.Capacitor && typeof window.Capacitor.registerPlugin === "function" &&
-       (typeof window.Capacitor.isNativePlatform !== "function" || window.Capacitor.isNativePlatform())){
-      CapSR = window.Capacitor.registerPlugin("SpeechRecognition");
-    }
-  }catch(e){ CapSR = null; }
-
-  var voice = (function(){
-    var v = { on: false, rate: 1 };
-    try{
-      var o = JSON.parse(localStorage.getItem(VOICE_KEY) || "{}");
-      if(o && typeof o === "object"){
-        v.on = !!o.on;
-        var r = parseFloat(o.rate);
-        if(r >= 0.7 && r <= 1.6) v.rate = r;
-      }
-    }catch(e){}
-    if(!synth) v.on = false;
-    v.token = 0; v.rec = null; v.capActive = false; v.nativePerm = false; v.ttsVoice = null;
-    v.announced = ""; v.silent = 0; v.listenBroken = false; v.timer = null; v.mode = "off";
-    return v;
-  })();
-
-  function saveVoice(){
-    try{ localStorage.setItem(VOICE_KEY, JSON.stringify({ on: voice.on, rate: voice.rate })); }catch(e){}
-  }
-
-  function pickTtsVoice(){
-    if(!synth) return;
-    var vs = synth.getVoices() || [];
-    var en = vs.filter(function(v){ return /^en[-_]/i.test(v.lang); });
-    voice.ttsVoice =
-      en.filter(function(v){ return /natural|online/i.test(v.name); })[0] ||
-      en.filter(function(v){ return /google/i.test(v.name); })[0] ||
-      en.filter(function(v){ return /^en[-_]US/i.test(v.lang); })[0] ||
-      en[0] || null;
-  }
-  if(synth){
-    pickTtsVoice();
-    if(synth.addEventListener) synth.addEventListener("voiceschanged", pickTtsVoice);
-  }
-
-  function canListen(){
-    if(voice.listenBroken) return false;
-    if(CapSR) return true;
-    return !!SRClass && !IS_ELECTRON;
-  }
-
-  function setMic(mode, text){
-    voice.mode = mode;
-    var labels = {
-      speaking: "\uD83D\uDD0A Speaking\u2026 tap to skip",
-      listening: "\uD83C\uDF99\uFE0F Listening\u2026 say your answer",
-      idle: "\uD83C\uDF99\uFE0F Tap to speak",
-      typing: "\u2328\uFE0F Type your answer",
-      off: ""
-    };
-    els.micBtn.textContent = text || labels[mode] || "";
-    els.micBtn.classList.toggle("listening", mode === "listening");
-    els.micBtn.classList.toggle("speaking", mode === "speaking");
-  }
-
-  function showHeard(text, raw){
-    els.heardText.textContent = text ? (raw ? text : "Heard: " + text) : "";
-  }
-
-  function stampStart(){ state.startTime = performance.now(); }
-
-  // speak one line; `done` runs when it has finished (or when this round was cancelled it never runs)
-  function say(text, done){
-    var tok = voice.token;
-    if(!synth){ if(done) setTimeout(function(){ if(tok === voice.token) done(); }, 0); return; }
-    var finished = false, guard = null;
-    function fin(){
-      if(finished) return;
-      finished = true; clearTimeout(guard);
-      if(tok === voice.token && done) done();
-    }
-    try{ synth.cancel(); }catch(e){}
-    try{ synth.resume(); }catch(e){}
-    var u = new SpeechSynthesisUtterance(text);
-    u.rate = voice.rate; u.lang = "en-US";
-    if(voice.ttsVoice) u.voice = voice.ttsVoice;
-    u.onend = fin; u.onerror = fin;
-    // some engines never fire onend; don't get stuck
-    guard = setTimeout(fin, 2500 + (text.length * 90) / voice.rate);
-    synth.speak(u);
-  }
-
-  function stopListening(){
-    if(voice.rec){
-      var r = voice.rec; voice.rec = null;
-      r.onend = r.onerror = r.onresult = r.onspeechend = r.onstart = null;
-      try{ r.abort(); }catch(e){}
-    }
-    if(CapSR && voice.capActive){
-      voice.capActive = false;
-      try{ CapSR.stop(); }catch(e){}
-    }
-  }
-
-  // cancels everything in flight (speech, microphone, pending advance)
-  function voiceReset(){
-    voice.token++;
-    clearTimeout(voice.timer);
-    try{ if(synth) synth.cancel(); }catch(e){}
-    stopListening();
-    setMic(voice.on ? "idle" : "off");
-  }
-  function voiceEnd(){ voiceReset(); voice.announced = ""; showHeard(""); }
-
-  function recError(code, tok){
-    var c = String(code || "").toLowerCase();
-    if(/no-speech|aborted|no match|no speech|speech timeout|didn/.test(c)){ relisten(tok); return; }
-    voice.listenBroken = true;
-    var blocked = /not-allowed|denied|service-not-allowed|permission/.test(c);
-    showHeard(blocked
-      ? "Microphone is blocked. Allow it for this site, then switch Voice off and on. You can still type."
-      : "Listening isn't available here, so I'll read the questions and you type the answers.", true);
-    setMic("typing");
-  }
-
-  function relisten(tok){
-    if(tok !== voice.token || !voice.on || state.phase !== "answering") return;
-    voice.silent++;
-    if(voice.silent === 3){
-      setMic("speaking");
-      say("Take your time. Say repeat to hear the question again.", function(){ beginListening(); });
-      return;
-    }
-    setTimeout(function(){ if(tok === voice.token) beginListening(); }, 150);
-  }
-
-  function listenWeb(tok){
-    var rec = new SRClass();
-    voice.rec = rec;
-    rec.lang = "en-US"; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
-    var got = false, endAt = 0;
-    rec.onstart = function(){ if(tok === voice.token) setMic("listening"); };
-    rec.onspeechend = function(){ endAt = performance.now(); };
-    rec.onresult = function(ev){
-      if(tok !== voice.token) return;
-      var res = ev.results[ev.results.length - 1];
-      if(!res.isFinal){ showHeard(res[0].transcript); return; }
-      got = true;
-      var alts = [];
-      for(var i = 0; i < res.length; i++) alts.push(res[i].transcript);
-      handleHeard(alts, endAt);
-    };
-    var failed = false;
-    rec.onerror = function(ev){
-      if(tok !== voice.token) return;
-      var c = String(ev.error || "");
-      // silence is handled by onend (the browser fires error AND end), only real failures stop here
-      if(c === "no-speech" || c === "aborted") return;
-      failed = true;
-      recError(c, tok);
-    };
-    rec.onend = function(){
-      if(tok !== voice.token || voice.rec !== rec) return;
-      voice.rec = null;
-      if(!got && !failed && state.phase === "answering") relisten(tok);
-    };
-    setMic("listening");
-    try{ rec.start(); }catch(e){ recError("start-failed", tok); }
-  }
-
-  function listenNative(tok){
-    setMic("listening");
-    function go(){
-      if(tok !== voice.token) return;
-      voice.capActive = true;
-      CapSR.start({ language: "en-US", maxResults: 5, prompt: "", partialResults: false, popup: false })
-        .then(function(res){
-          voice.capActive = false;
-          if(tok !== voice.token || state.phase !== "answering") return;
-          var m = (res && res.matches) || [];
-          if(m.length) handleHeard(m, 0); else relisten(tok);
-        })
-        .catch(function(err){
-          voice.capActive = false;
-          if(tok !== voice.token) return;
-          recError(String((err && (err.message || err.errorMessage)) || err), tok);
-        });
-    }
-    if(voice.nativePerm){ go(); return; }
-    CapSR.requestPermissions().then(function(p){
-      if(p && p.speechRecognition === "granted"){ voice.nativePerm = true; go(); }
-      else recError("not-allowed", tok);
-    }).catch(function(){ recError("not-allowed", tok); });
-  }
-
-  function beginListening(){
-    if(!voice.on || state.phase !== "answering") return;
-    if(!canListen()){ setMic("typing"); return; }
-    var tok = voice.token;
-    stopListening();
-    if(CapSR) listenNative(tok); else listenWeb(tok);
-  }
-
-  function submitSpoken(answer, endAt){
-    if(state.phase !== "answering") return;
-    if(endAt){
-      // time the answer from "end of question" to "end of your speech", not to when the recognizer finished
-      var lag = performance.now() - endAt;
-      if(lag > 0 && lag < 6000) state.startTime += lag;
-    }
-    els.answerInput.value = answer;
-    submitAnswer(answer);
-  }
-
-  function handleHeard(alts, endAt){
-    var tok = voice.token;
-    showHeard(alts[0] || "");
-    var cmd = parseCommand(alts[0] || "");
-    if(!cmd){
-      for(var i = 0; i < alts.length; i++){
-        var a = parseAnswer(alts[i], state.mode);
-        if(a !== null){ submitSpoken(a, endAt); return; }
-      }
-      for(var j = 1; j < alts.length && !cmd; j++) cmd = parseCommand(alts[j]);
-    }
-    if(cmd){ runCommand(cmd, tok); return; }
-    voice.silent = 0;
-    setMic("speaking");
-    say("Sorry, I didn't catch that. Say it again.", function(){ beginListening(); });
-  }
-
-  function setRate(r){
-    voice.rate = Math.max(0.7, Math.min(1.6, Math.round(r * 10) / 10));
-    els.voiceRate.value = String(voice.rate);
-    els.voiceRateValue.textContent = voice.rate.toFixed(1) + "\u00d7";
-    saveVoice();
-  }
-
-  function runCommand(cmd, tok){
-    voice.silent = 0;
-    if(cmd === "repeat"){
-      setMic("speaking");
-      if(state.mode === "memory"){
-        say("I can't repeat the digits. Give your best guess, or say skip.", function(){ beginListening(); });
-      } else {
-        say(promptTextFor(state.problem, true), function(){ stampStart(); beginListening(); });
-      }
-    } else if(cmd === "skip"){
-      submitSpoken("", 0);
-    } else if(cmd === "stop"){
-      els.startStopBtn.click();
-      say("Okay, session finished.");
-    } else {
-      setRate(voice.rate + (cmd === "slower" ? -0.2 : 0.2));
-      setMic("speaking");
-      say(cmd === "slower" ? "Okay, slower." : "Okay, faster.", function(){ beginListening(); });
-    }
-  }
-
-  function askText(p){
-    var withSpec = voice.announced !== p.modeKey;
-    voice.announced = p.modeKey;
-    return promptTextFor(p, withSpec);
-  }
-
-  // called by the trainer when a question is on screen and waiting for an answer
-  function voiceOnAnswering(){
-    if(!voice.on || !state.problem) return;
-    var tok = voice.token;
-    voice.silent = 0;
-    showHeard("");
-    setMic("speaking");
-    say(askText(state.problem), function(){
-      if(tok !== voice.token) return;
-      stampStart();
-      beginListening();
-    });
-  }
-
-  // memory span, voice style: digits are read out in groups instead of flashed on screen
-  function voiceMemory(){
-    var tok = voice.token, p = state.problem;
-    state.phase = "memory-showing";
-    els.problemDisplay.textContent = "Listen\u2026";
-    els.answerInput.disabled = true;
-    els.answerInput.value = "";
-    els.hint.textContent = "Listen carefully\u2026";
-    updateActionButton();
-    showHeard("");
-    setMic("speaking");
-    var groups = p.target.match(/.{1,3}/g);
-    var intro = voice.announced !== p.modeKey ? "Remember these " + p.target.length + " digits." : "Ready.";
-    voice.announced = p.modeKey;
-    function readFrom(i){
-      if(tok !== voice.token) return;
-      if(i >= groups.length){ setTimeout(finish, 500); return; }
-      say(sayDigits(groups[i]), function(){ setTimeout(function(){ readFrom(i + 1); }, 250); });
-    }
-    function finish(){
-      if(tok !== voice.token) return;
-      say("Go.", function(){
-        if(tok !== voice.token) return;
-        els.problemDisplay.textContent = p.target.split("").map(function(){ return "\u2022"; }).join(" ");
-        els.answerInput.placeholder = "Say or type what you heard";
-        els.hint.textContent = answerHint();
-        state.phase = "answering";
-        stampStart();
-        els.answerInput.disabled = false;
-        updateActionButton();
-        showVirtualKeyboard();
-        focusAnswer();
-        voice.silent = 0;
-        beginListening();
-      });
-    }
-    say(intro, function(){ readFrom(0); });
-  }
-
-  function feedbackSpeech(result, elapsed){
-    var p = state.problem, secs = Math.round(elapsed * 10) / 10;
-    var t = secs + (secs === 1 ? " second" : " seconds");
-    if(result.status === "Correct"){
-      var okWords = ["Correct.", "Right.", "Yes, that's right.", "Good."];
-      return okWords[Math.floor(Math.random() * okWords.length)] + " " + t + ".";
-    }
-    if(result.status === "Margin Error") return "Very close, within the margin. The exact answer is " + answerSpeech(p) + ".";
-    return (result.submittedDisplay === "(blank)" ? "Skipped." : "Not quite.") + " The answer is " + answerSpeech(p) + ".";
-  }
-
-  function voiceStopListening(){ stopListening(); }
-
-  // called by the trainer right after an answer was judged: say the verdict, then ask the next one
-  function voiceAfterSubmit(result, elapsed){
-    if(!voice.on) return;
-    var tok = voice.token;
-    setMic("speaking");
-    say(feedbackSpeech(result, elapsed), function(){
-      voice.timer = setTimeout(function(){
-        if(tok !== voice.token) return;
-        if(state.started && state.phase === "reviewing") nextProblem();
-      }, 350);
-    });
-  }
-
-  function renderVoiceUI(){
-    els.voiceToggle.classList.toggle("on", voice.on);
-    els.voiceToggle.setAttribute("aria-pressed", voice.on ? "true" : "false");
-    els.voiceToggle.textContent = "Voice: " + (voice.on ? "On" : "Off");
-    els.voiceRow.hidden = !voice.on;
-    els.paramsVoice.hidden = !voice.on;
-    els.fastToggle.disabled = voice.on;
-    els.voiceRate.value = String(voice.rate);
-    els.voiceRateValue.textContent = voice.rate.toFixed(1) + "\u00d7";
-    if(voice.on) setMic(canListen() ? "idle" : "typing"); else setMic("off");
-  }
-
-  els.voiceToggle.addEventListener("click", function(){
-    if(!voice.on){
-      if(!synth){ window.alert("This browser can't speak. Try Chrome or Edge."); return; }
-      voice.on = true; voice.listenBroken = false;
-      saveVoice(); renderVoiceUI();
-      if(state.phase === "answering" && state.problem){
-        voiceReset(); voiceOnAnswering();
-      } else {
-        say(canListen() ? "Voice mode on. I'll ask, you answer out loud."
-                        : "Voice mode on. I'll read the questions, you type the answers.");
-      }
-      if(!canListen()){
-        showHeard(IS_ELECTRON
-          ? "Listening isn't available in the desktop app. Open calcke in Chrome or Edge to answer by voice."
-          : "This browser can't listen. Use Chrome or Edge to answer by voice.", true);
-      }
-    } else {
-      voice.on = false; saveVoice(); voiceEnd(); renderVoiceUI();
-    }
-  });
-
-  els.voiceRate.addEventListener("input", function(){ setRate(parseFloat(els.voiceRate.value)); });
-
-  els.micBtn.addEventListener("click", function(){
-    if(!voice.on) return;
-    if(voice.mode === "speaking"){
-      if(state.phase === "answering"){
-        voice.token++;
-        try{ if(synth) synth.cancel(); }catch(e){}
-        stampStart(); beginListening();
-      } else if(state.phase === "reviewing"){
-        nextProblem();
-      }
-      return;
-    }
-    if(state.phase !== "answering") return;
-    if(voice.mode === "listening"){
-      if(voice.rec){ try{ voice.rec.stop(); }catch(e){} }
-      else if(CapSR && voice.capActive){ try{ CapSR.stop(); }catch(e){} }
-      return;
-    }
-    if(canListen()){ voice.silent = 0; beginListening(); }
   });
 
   // ---------- init ----------
@@ -3315,7 +3890,6 @@
   buildWeekdayButtons();
   renderModeUI();
   renderFastToggle();
-  renderVoiceUI();
   renderStats();
   resetStage();
   tickStopwatch();
@@ -3332,13 +3906,11 @@ function isOn(){return !view.hidden}
 function sheetOpen(){return !sheet.hidden}
 
 /* ---- keypad (same matrix as the PCB) ---- */
-/* the SHIFT functions printed above the keys (as on the casing) */
-var SHL={'0':'OFF','1':'PAUSE','2':'STATS','.':'6174','3':'TIMER','4':'HISTORY','6':'NEW','8':'CLOCK','9':'MISTAKES','DEL':'CLEAR ALL','LEFT':'PREV','RIGHT':'NEXT'};
-var K=[['SHIFT','',0,0],['MODE','',0,1],['RESET','',0,2],['UP','',0,3],
-['7','',1,0],['8',SHL['8'],1,1],['9',SHL['9'],1,2],['LEFT',SHL.LEFT,1,3],
-['4',SHL['4'],2,0],['5','',2,1],['6',SHL['6'],2,2],['RIGHT',SHL.RIGHT,2,3],
-['1',SHL['1'],3,0],['2',SHL['2'],3,1],['3',SHL['3'],3,2],['DOWN','',3,3],
-['0',SHL['0'],4,0],['.',SHL['.'],4,1],['DEL',SHL.DEL,4,2],['SUBMIT','',4,3]];
+var K=[['SHIFT','',0,0],['MODE','',0,1],['DEL','',0,2],['UP','',0,3],
+['7','START/STOP',1,0],['8','FAST',1,1],['9','REPORT',1,2],['LEFT','',1,3],
+['4','PARAM+',2,0],['5','PARAM-',2,1],['6','JUMP',2,2],['RIGHT','',2,3],
+['1','',3,0],['2','',3,1],['3','',3,2],['DOWN','',3,3],
+['0','',4,0],['.','',4,1],['SUBMIT','',4,2],['RESET','',4,3]];
 var GLY={UP:'▲',DOWN:'▼',LEFT:'◀',RIGHT:'▶'};
 var CLS={SHIFT:'acc',SUBMIT:'go',RESET:'rst',MODE:'fn',DEL:'fn',UP:'fn ar',DOWN:'fn ar',LEFT:'fn ar',RIGHT:'fn ar','.':'fn'};
 $('cxPad').innerHTML=K.map(function(k){var id=k[0];
@@ -3346,23 +3918,20 @@ $('cxPad').innerHTML=K.map(function(k){var id=k[0];
 var EL={};Array.prototype.forEach.call(document.querySelectorAll('#cxPad .cxKc'),function(e){EL[e.dataset.id]=e});
 
 /* ---- calcke logic ---- */
-var MODES=['SQ ROOT','DAY','CUBE RT','MEMORY','MULTIPLY'],PN=[1,0,1,2,2];
+var MODES=['SQ ROOT','DAY','RUTH','MEMORY','MULTIPLY'],PN=[1,0,2,2,2];
 var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-var cfg={sf:10,cube:4,memN:6,memT:6,mulA:3,mulB:2,fast:false,timer:true};
+var cfg={sf:10,cube:4,deg:3,memN:6,memT:6,mulA:3,mulB:2,fast:false};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('calckeCfg')||'{}'))}catch(e){}
-function PR(m,w){return m==0?['sf','sig figs',2,12]:m==2?['cube','root digits',1,6]:m==3?(w==0?['memN','digits',3,20]:['memT','flash time',1,20]):(w==0?['mulA','1st digits',1,9]:['mulB','2nd digits',1,9])}
+function PR(m,w){return m==0?['sf','sig figs',2,12]:m==2?(w==0?['deg','degree',2,50]:['cube','root digits',1,6]):m==3?(w==0?['memN','digits',3,20]:['memT','flash time',1,20]):(w==0?['mulA','1st digits',1,9]:['mulB','2nd digits',1,9])}
 function pv(m,w){var p=PR(m,w);return p[0]=='memT'?(cfg.memT*.5).toFixed(1)+' s':cfg[p[0]]}
 var mode=0,which=0,st='boot',prev='menu',ans='',P={},verdict=0,lastMs=0,t0=0,tB=0,tE=0,quit=0,shUntil=0,nA=0,nC=0,tSum=0,best=0;
-var hist=[],hi=0,mi=0,paused=false,pausedAt=0,msg='',msgUntil=0;
-function elapsed(){return (paused?pausedAt:Date.now())-t0}
-function flash(s){msg=s;msgUntil=Date.now()+1300}
 var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},p10=function(n){return Math.pow(10,n)};
 function dow(y,m,d){var t=[0,3,2,5,0,3,5,1,4,6,2,4];if(m<3)y--;return(y+(y/4|0)-(y/100|0)+(y/400|0)+t[m-1]+d)%7}
 function dim(y,m){return m==2&&((y%4==0&&y%100!=0)||y%400==0)?29:[31,28,31,30,31,30,31,31,30,31,30,31][m-1]}
 function gen(){P={};
  if(mode==0){var n=R(1000,9999);P.text=''+n;P.key=Math.sqrt(n).toFixed(cfg.sf-2)}
  else if(mode==1){var y=R(1600,2100),m=R(1,12),d=R(1,dim(y,m)),w=dow(y,m,d)||7;P.day=w;P.text=MO[m-1]+' '+d+', '+y;P.key=''+w;P.show=w+'='+DN[w-1]}
- else if(mode==2){var r=R(cfg.cube==1?1:p10(cfg.cube-1),p10(cfg.cube)-1);P.text=(BigInt(r)**3n)+'';P.key=''+r}
+ else if(mode==2){var r=R(cfg.cube==1?1:p10(cfg.cube-1),p10(cfg.cube)-1);P.text=(BigInt(r)**BigInt(cfg.deg))+'';P.key=''+r}
  else if(mode==4){var f=function(n){return n==1?2:p10(n-1)},a=R(f(cfg.mulA),p10(cfg.mulA)-1),b=R(f(cfg.mulB),p10(cfg.mulB)-1);P.text=a+' x '+b;P.key=(BigInt(a)*BigInt(b))+''}
  else{var s='';for(var i=0;i<cfg.memN;i++)s+=R(0,9);P.key=s;P.text=s.replace(/(\d{3})(?=\d)/g,'$1 ')}
  P.show=P.show||P.key}
@@ -3374,19 +3943,9 @@ function judge(){if(!ans)return 2;
 function save(){try{localStorage.setItem('calckeCfg',JSON.stringify(cfg))}catch(e){}}
 function startAns(){st='answer';t0=Date.now();ans=''}
 function startProb(){gen();ans='';if(mode==3){st='show';tB=Date.now();tE=tB+cfg.memT*500}else startAns()}
-function submit(){if(paused){paused=false;t0+=Date.now()-pausedAt}lastMs=Date.now()-t0;verdict=judge();nA++;tSum+=lastMs;if(verdict==0){nC++;if(!best||lastMs<best)best=lastMs}
- hist.push({t:P.text||'',you:mode==1?(ans?ans+'='+DN[ans-1]:'-'):(ans||'-'),key:P.show||'',v:verdict,ms:lastMs});
- hi=hist.length-1;st='result'}
-function mistakes(){return hist.filter(function(e){return e.v!=0})}
-function newSession(){save();nA=nC=tSum=best=0;hist=[];paused=false;startProb()}
-function clearAll(){hist=[];nA=nC=tSum=best=0;paused=false;flash('CLEARED');if(st=='hist'||st=='miss')st='menu'}
-function scrollList(d){if(st=='hist'){hi=Math.min(hist.length-1,Math.max(0,hi+d))}else if(st=='miss'){var m=mistakes();mi=Math.min(m.length-1,Math.max(0,mi+d))}}
-function togglePause(){if(st!='answer'){flash('PAUSE IN A ROUND');return}if(paused){t0+=Date.now()-pausedAt;paused=false}else{paused=true;pausedAt=Date.now()}}
+function submit(){lastMs=Date.now()-t0;verdict=judge();nA++;tSum+=lastMs;if(verdict==0){nC++;if(!best||lastMs<best)best=lastMs}st='result'}
 function onKey(k){
  if(st=='boot'){st='menu';return}
- if(st=='off'){st='boot';return}
- if(st=='kap'||st=='clock'){st=prev;return}
- if(st=='hist'||st=='miss'){if(k=='L')scrollList(-1);else if(k=='R')scrollList(1);else st=prev;return}
  if(st=='report'){st=prev;return}
  var np=PN[mode];
  if(st=='menu'){
@@ -3411,30 +3970,12 @@ function onKey(k){
  }else if(st=='result'){
   if(k=='E'||k=='T')startProb();else if(k=='M')st='menu';else if(k=='F')cfg.fast=!cfg.fast;else if(k=='P'){prev='result';st='report'}}
 }
-var MK={MODE:'M',DEL:'D',UP:'U',DOWN:'N',LEFT:'L',RIGHT:'R',SUBMIT:'E'};
-/* SHIFT + a key runs the function printed above that key; other keys press normally */
-function shiftDo(id){
- switch(id){
-  case '0': st='off'; break;
-  case '1': togglePause(); break;
-  case '2': if(nA){prev=st;st='report'}else flash('NO DATA'); break;
-  case '.': prev=st;st='kap'; break;
-  case '3': cfg.timer=!cfg.timer;save();flash(cfg.timer?'TIMER ON':'TIMER OFF'); break;
-  case '4': if(hist.length){prev=st;st='hist';hi=hist.length-1}else flash('NO HISTORY'); break;
-  case '6': newSession(); break;
-  case '8': prev=st;st='clock'; break;
-  case '9': if(mistakes().length){prev=st;st='miss';mi=mistakes().length-1}else flash('NO MISTAKES'); break;
-  case 'DEL': clearAll(); break;
-  case 'LEFT': if(st=='hist'||st=='miss')scrollList(-1);else if(st=='menu'){mode=(mode+4)%5;which=0} break;
-  case 'RIGHT': if(st=='hist'||st=='miss')scrollList(1);else if(st=='menu'){mode=(mode+1)%5;which=0} break;
- }
-}
+var MK={MODE:'M',DEL:'D',UP:'U',DOWN:'N',LEFT:'L',RIGHT:'R',SUBMIT:'E'},SH={'7':'T','8':'F','9':'P','4':'+','5':'-','6':'J'};
 function press(id){
- if(id=='RESET'){st='boot';ans='';shUntil=0;paused=false;nA=nC=tSum=best=0;hist=[];return}
+ if(id=='RESET'){st='boot';ans='';shUntil=0;nA=nC=tSum=best=0;return}
  if(id=='SHIFT'){shUntil=Date.now()<shUntil?0:Date.now()+4000;return}
- if(Date.now()<shUntil&&SHL[id]!==undefined){shUntil=0;shiftDo(id);return}
- shUntil=0;
- onKey(MK[id]||id)}
+ var k=MK[id]||id;if(Date.now()<shUntil){shUntil=0;k=SH[k]||k}
+ onKey(k)}
 
 /* ---- 400x240 memory-LCD (drawn at 2x) ---- */
 var cv=$('cxScr'),g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);
@@ -3444,25 +3985,13 @@ function T(s,x,y,sz,al,col){g.font=F(sz);g.textAlign=al||'left';g.fillStyle=col|
 function fit(s,mw,sz){g.font=F(sz);while(sz>10&&g.measureText(s).width>mw)g.font=F(--sz);return sz}
 function bar(l,r){g.fillStyle=INK;g.fillRect(0,0,400,24);T(l,8,17,15,'left',BG);T(r,392,17,13,'right',BG)}
 function foot(s){g.fillStyle=INK;g.fillRect(8,212,384,1);T(s,200,230,fit(s,384,12),'center')}
-function flags(){return (Date.now()<shUntil?'SHIFT ':'')+(paused?'PAUSED ':'')+(cfg.fast?'FAST':'')}
-function entryScreen(list,idx,title){
- var e=list[idx];bar(title,(idx+1)+'/'+list.length);
- var sz=fit(e.t,380,40);T(e.t,200,84,sz,'center');
- var you=e.you,key=e.key;var z=fit(you.length>key.length?you:key,300,26);
- T('you',14,130,16);T(you,70,130,z);T('key',14,166,16);T(key,70,166,z);
- T(e.v==0?'CORRECT':e.v==1?'CLOSE':'WRONG',386,130,22,'right');
- foot('LEFT/RIGHT scroll   any key back')}
+function flags(){return (Date.now()<shUntil?'SHIFT ':'')+(cfg.fast?'FAST':'')}
 function draw(){
  if(!isOn())return;
  g.fillStyle=BG;g.fillRect(0,0,400,240);
  var now=Date.now();
  if(st=='show'&&now>=tE)startAns();
- if(st=='off'){T('press any key',200,124,14,'center');return}
- if(st=='kap'){bar('6174','');T('6174',200,112,92,'center');T("Kaprekar's constant",200,150,18,'center');T('take 4 digits, sort, subtract, repeat',200,178,14,'center');foot('press any key');return}
- if(st=='clock'){bar('CLOCK','');var d=new Date(),hh=('0'+d.getHours()).slice(-2),mm=('0'+d.getMinutes()).slice(-2),ss=('0'+d.getSeconds()).slice(-2);T(hh+':'+mm+':'+ss,200,118,66,'center');T(DN[(d.getDay()+6)%7]+' '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear(),200,158,22,'center');foot('press any key');return}
- if(st=='hist'){if(hist.length)entryScreen(hist,hi,'HISTORY');else{st='menu'}return}
- if(st=='miss'){var mx=mistakes();if(mx.length)entryScreen(mx,Math.min(mi,mx.length-1),'MISTAKES');else{st='menu'}return}
- if(st=='boot'){T('calcke',200,112,64,'center');T('Mental math training calculator',200,146,12,'center');if(now%1000<600)T('press any key',200,200,16,'center')}
+ if(st=='boot'){T('calcke',200,112,64,'center');T('mental maths that never gives the answer',200,146,12,'center');if(now%1000<600)T('press any key',200,200,16,'center')}
  else if(st=='menu'){
   bar('SETTINGS',flags());
   MODES.forEach(function(m,i){var w=76,x=6+i*77;if(i==mode){g.fillStyle=INK;g.fillRect(x,32,w,22)}T(m,x+w/2,48,12,'center',i==mode?BG:INK);if(i!=mode){g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(x+.5,32.5,w,22)}});
@@ -3473,23 +4002,33 @@ function draw(){
   foot('MODE next  UP/DOWN pick  LEFT/RIGHT change  SUBMIT start')}
  else if(st=='show'){bar('MEMORISE',flags());T(P.text,200,130,fit(P.text,380,64),'center');
   g.fillStyle=INK;g.fillRect(20,186,360*Math.max(0,(tE-now)/(tE-tB)),10);g.strokeStyle=INK;g.strokeRect(20.5,186.5,360,10);foot('remember it...')}
- else if(st=='answer'){bar(MODES[mode],(cfg.timer?(elapsed()/1000).toFixed(1)+'s ':'')+flags());
-  if(mode==3)T('type the digits',200,92,26,'center');else T(P.text,200,92,fit(P.text,380,54),'center');
-  g.fillStyle=INK;g.fillRect(8,112,384,2);
+ else if(st=='answer'){bar(MODES[mode],((now-t0)/1000).toFixed(1)+'s '+flags());
+  if(mode==2){wrapText(P.text,26,166);g.fillStyle=INK;g.fillRect(8,174,384,2)}else if(mode==3)T('type the digits',200,92,26,'center');else T(P.text,200,92,fit(P.text,380,54),'center');
+  if(mode!=2){g.fillStyle=INK;g.fillRect(8,112,384,2)}
   if(mode==1)T('press 1 - 7',200,170,34,'center');
-  else{var a=ans+(now%800<500?'_':' ');T(a,14,170,fit(a,372,46),'left')}
+  else{var a=ans+(now%800<500?'_':' ');if(mode==2)T(a,14,206,fit(a,372,30),'left');else T(a,14,170,fit(a,372,46),'left')}
   foot(now<quit?'press MODE again to quit':mode==1?'1=Mon 2=Tue ... 7=Sun':'type answer, SUBMIT to check')}
  else if(st=='result'){bar(MODES[mode],'RESULT');
   T(['CORRECT','CLOSE','WRONG'][verdict],14,66,46);T((lastMs/1000).toFixed(1)+'s',386,60,28,'right');
   var you=mode==1?(ans?ans+'='+DN[ans-1]:'-'):(ans||'-'),key=P.show,sz=fit(you.length>key.length?you:key,300,26);
   T('you',14,114,16);T(you,70,114,sz);T('key',14,150,16);T(key,70,150,sz);
   if(verdict&&mode!=1&&ans){var i=0;while(ans[i]&&key[i]&&ans[i]==key[i])i++;g.font=F(sz);var x2=70+g.measureText(key.slice(0,i)).width,w2=g.measureText('M').width;g.fillStyle=INK;g.fillRect(x2,154,w2,3)}
-  T(nC+'/'+nA+'   avg '+(tSum/1000/nA).toFixed(1)+'s   best '+(best/1000).toFixed(1)+'s',200,196,15,'center');
-  foot('SUBMIT next   MODE menu   SH+2 stats')}
+  T(nA+(nA==1?' attempt':' attempts'),200,196,15,'center');
+  foot('SUBMIT next   MODE menu   SH+9 report')}
  else if(st=='report'){bar('REPORT','');
   [['attempts',nA],['correct',nC],['accuracy',nA?Math.round(100*nC/nA)+'%':'-'],['average',nA?(tSum/1000/nA).toFixed(1)+' s':'-'],['best',best?(best/1000).toFixed(1)+' s':'-']].forEach(function(r,i){T(r[0],30,64+i*30,20);T(''+r[1],370,64+i*30,22,'right')});
   foot('press any key')}
- if(Date.now()<msgUntil){g.fillStyle=INK;g.fillRect(90,100,220,40);T(msg,200,127,20,'center',BG)}
+}
+
+/* wrap a long number over several LCD lines, shrinking the type until it fits */
+function wrapText(s,top,bottom){
+  var sz=12,lines=[];
+  for(;;){
+    g.font=F(sz);var cw=g.measureText('0').width,cpl=Math.max(1,Math.floor(372/cw));
+    lines=[];for(var i=0;i<s.length;i+=cpl)lines.push(s.slice(i,i+cpl));
+    if(lines.length*(sz+3)<=bottom-top||sz<=7)break;sz--;
+  }
+  lines.forEach(function(ln,i){T(ln,8,top+sz+i*(sz+3),sz,'left')});
 }
 
 /* ---- sound ---- */
@@ -3508,8 +4047,8 @@ function up(id){delete down[id];if(EL[id])EL[id].classList.remove('dn')}
 Object.keys(EL).forEach(function(id){var e=EL[id];
  e.addEventListener('pointerdown',function(ev){ev.preventDefault();dn(id)});
  ['pointerup','pointerleave','pointercancel'].forEach(function(t){e.addEventListener(t,function(){up(id)})})});
-var KM={Enter:'SUBMIT',NumpadEnter:'SUBMIT',Backspace:'DEL',Delete:'DEL',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',m:'MODE',M:'MODE',s:'SHIFT',S:'SHIFT',Escape:'RESET',',':'.',Decimal:'.'};
-function kid(e){if(e.code==='NumpadDecimal')return '.';return KM[e.key]||(/^[0-9.]$/.test(e.key)?e.key:null)}
+var KM={Enter:'SUBMIT',Backspace:'DEL',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',m:'MODE',M:'MODE',s:'SHIFT',S:'SHIFT',Escape:'RESET',',':'.'};
+function kid(e){return KM[e.key]||(/^[0-9.]$/.test(e.key)?e.key:null)}
 /* capture on window, so the trainer's own key handler never sees keys while the device is showing */
 window.addEventListener('keydown',function(e){
  if(!isOn())return;
