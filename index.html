@@ -948,7 +948,7 @@
   <div class="params" id="paramsCube" hidden>
     <span class="plabel">Degree (prime)</span>
     <div class="stepper" data-p="rutDeg"><button type="button" data-d="-1">&minus;</button><span id="rutDegValue">3</span><button type="button" data-d="1">+</button></div>
-    <span class="plabel">Root digits</span>
+    <span class="plabel">Digits</span>
     <div class="stepper" data-p="rootDigits"><button type="button" data-d="-1">&minus;</button><span id="digitValue">5</span><button type="button" data-d="1">+</button></div>
   </div>
 
@@ -1001,13 +1001,6 @@
     <div class="stat"><div class="stat-value" id="statPB">—</div><div class="stat-label">Best time</div></div>
   </section>
 
-  <section class="controls">
-    <button id="toggleHistory" type="button">Show history</button>
-    <button id="exportCsv" type="button">Export CSV</button>
-    <button id="clearHistory" type="button">Clear history</button>
-    <button id="clearMode" type="button">Clear mode data</button>
-    <button id="clearAllData" type="button">Clear all data</button>
-  </section>
 
   <section class="tbpanel" id="tbPanel">
     <div class="tb-head">Time trained</div>
@@ -1025,6 +1018,13 @@
       <button type="button" id="tbCopy">Copy backup</button>
       <button type="button" id="tbRestore">Restore from file</button>
       <button type="button" id="tbPaste">Paste to restore</button>
+    </div>
+    <div class="tb-actions">
+      <button id="toggleHistory" type="button">Show history</button>
+      <button id="exportCsv" type="button">Export CSV</button>
+      <button id="clearHistory" type="button">Clear history</button>
+      <button id="clearMode" type="button">Clear mode data</button>
+      <button id="clearAllData" type="button">Clear all data</button>
     </div>
     <input type="file" id="tbFile" accept=".json,application/json,text/plain" hidden>
     <textarea id="tbText" hidden spellcheck="false" placeholder="Paste backup text here, then press Restore"></textarea>
@@ -1406,7 +1406,7 @@
   function cfgLabel(c){
     if(c.mode === "sqrt") return "Square root (4-digit, " + c.sqrtSigFigs + " s.f.)";
     if(c.mode === "dayofweek") return "Day of week";
-    if(c.mode === "ruth") return "Ruth (" + ordinal(c.rutDeg || 3) + " root, " + c.cubeDigits + "-digit)";
+    if(c.mode === "ruth") return ordinal(c.rutDeg || 3) + " Ruth (" + c.cubeDigits + "-digit)";
     if(c.mode === "multiply") return "Multiplication (" + c.mulDigitsA + "\u00d7" + c.mulDigitsB + " digits)";
     if(c.mode === "memory") return "Memory span (" + c.memoryDigits + " digits, " + c.memoryTimeSec.toFixed(1) + "s)";
     return c.mode;
@@ -1424,6 +1424,10 @@
     return Math.max(0, Math.min(100, p));
   }
   // accuracy shown with up to 2 decimals (trailing zeros dropped): 66.666 -> 66.67%, 80 -> 80%
+  // older saved labels said "Ruth (2nd root, 4-digit)"; show them the new way
+  function fixRuthLabel(l){
+    return String(l).replace(/^Ruth \((\d+)(st|nd|rd|th) root, (\d+)-digit\)$/, function(_, n, suf, dg){ return n + suf + " Ruth (" + dg + "-digit)"; });
+  }
   function ordinal(n){ var v = n % 100; if(v >= 11 && v <= 13) return n + "th"; var d = n % 10; return n + (d === 1 ? "st" : d === 2 ? "nd" : d === 3 ? "rd" : "th"); }
   // long numbers get a break opportunity after each comma so they wrap
   function groupDigits(str){ return commaFormat(str).replace(/,/g, ",\u200b"); }
@@ -1807,6 +1811,7 @@
           e.modeKey = "ruth-3-" + e.modeKey.slice(9);
           if(typeof e.modeLabel === "string") e.modeLabel = e.modeLabel.replace(/^Cube root \((\d+)-digit root\)$/, "Ruth (3rd root, $1-digit)");
         }
+        if(e && typeof e.modeLabel === "string") e.modeLabel = fixRuthLabel(e.modeLabel);
       });
       return parsed;
     }catch(e){
@@ -1827,7 +1832,9 @@
       var raw = window.localStorage.getItem(SESSIONS_KEY);
       if(!raw) return [];
       var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if(!Array.isArray(parsed)) return [];
+      parsed.forEach(function(sm){ if(sm && Array.isArray(sm.modes)) sm.modes = sm.modes.map(fixRuthLabel); });
+      return parsed;
     }catch(e){
       return [];
     }
@@ -1856,7 +1863,7 @@
   function modeLabel(mode){
     if(mode === "sqrt") return "Square root (4-digit, " + state.sqrtSigFigs + " s.f.)";
     if(mode === "dayofweek") return "Day of week";
-    if(mode === "ruth") return "Ruth (" + ordinal(state.rutDeg) + " root, " + state.cubeDigits + "-digit)";
+    if(mode === "ruth") return ordinal(state.rutDeg) + " Ruth (" + state.cubeDigits + "-digit)";
     if(mode === "multiply") return "Multiplication (" + state.mulDigitsA + "\u00d7" + state.mulDigitsB + " digits)";
     if(mode === "memory") return "Memory span (" + state.memoryDigits + " digits, " + state.memoryTimeSec.toFixed(1) + "s)";
     return mode;
